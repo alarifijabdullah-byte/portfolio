@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عبدالله العريفي</title>
+<meta name="description" content="أشتغل في الموارد البشرية في الرياض، وأبني الأدوات اللي يستخدمها فريقي: إدارة التدريب، الخدمات الذاتية، فرز السير الذاتية، وتقارير المشاريع.">
+<meta property="og:title" content="عبدالله العريفي">
+<meta property="og:description" content="أشتغل في الموارد البشرية، وأبني الأدوات اللي يستخدمها فريقي.">
+<meta property="og:image" content="https://alarifijabdullah-byte.github.io/portfolio/img/sales-dashboard.jpg">
+<meta property="og:url" content="https://alarifijabdullah-byte.github.io/portfolio/ar.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ff2d20'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='14' fill='%2308080a' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/*
+  World: the page is a canvas that a crew of agents builds in front of you,
+  layer by layer, the way a design file fills up in a multiplayer editor.
+  Black canvas, signal red for the work, editor blue for the builders' marks.
+*/
+:root{
+  --bg:#08080a; --panel:#0f0f12; --ink:#f3f1ec; --ink2:#b4b1ab; --quiet:#7f7c77;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
+  --red:#ff2d20; --blue:#3d8bff; --blue-soft:rgba(61,139,255,.07);
+  --sans:"IBM Plex Sans Arabic","Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Sans Arabic",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-color:#26262a var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+::selection{background:var(--red);color:#fff}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+p{margin:0 0 1em}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.mono{font-family:var(--mono)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+
+/* build states */
+[data-l]{transition:opacity .55s var(--ease),filter .55s var(--ease),transform .55s var(--ease)}
+.building [data-l]:not(.built){opacity:0;filter:blur(8px);transform:translateY(6px)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(8,8,10,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 15px var(--sans);letter-spacing:-.01em}
+.logo i{width:22px;height:22px;background:var(--red);display:grid;place-items:center;font:800 9px var(--mono);font-style:normal;color:#08080a}
+.bar nav{display:flex;gap:4px;margin-left:auto}
+.bar nav a{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);text-decoration:none;padding:7px 10px;border:1px solid transparent}
+.bar nav a:hover{color:var(--ink);border-color:var(--line2)}
+.bar .loc{font:500 11px var(--mono);color:var(--quiet);letter-spacing:.08em}
+@media (max-width:720px){.bar .loc{display:none}.bar nav a{padding:7px 6px;font-size:11px}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.9fr) minmax(0,.95fr);gap:28px;padding-block:64px 72px;align-items:start}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.hero h1{font-size:clamp(2.1rem,3.6vw,3.3rem);line-height:1.02;margin:16px 0 20px}
+.hero h1 b{color:var(--red);font-weight:700}
+.hero .lead{color:var(--ink2);font-size:16.5px;max-width:30em}
+.hero .lead strong{color:var(--ink);font-weight:600}
+.acts{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:26px}
+.link{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);text-decoration:none}
+.link:hover{color:#7fb2ff}
+.ghost{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:#16161a;border:1px solid var(--line2);padding:12px 16px;transition:border-color .2s,background .2s}
+.ghost:hover{border-color:var(--red);background:#1c1416}
+.stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.stats div{font:400 11px/1.35 var(--mono);color:var(--quiet);text-transform:uppercase;letter-spacing:.04em}
+.stats b{display:block;font:700 22px/1.1 var(--mono);color:var(--ink);letter-spacing:-.02em;text-transform:none}
+.stats b em{font-style:normal;color:var(--red)}
+
+.portrait{position:relative;aspect-ratio:4/5;background:var(--red);overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.portrait .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.35),transparent 18%,transparent 72%,rgba(8,8,10,.55))}
+.portrait .top,.portrait .chip{z-index:1}
+.portrait .mono-gram{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(6rem,13vw,11rem)/1 var(--sans);letter-spacing:-.08em;color:#08080a}
+.portrait .chip{position:absolute;left:12px;bottom:12px;font:700 10.5px var(--mono);letter-spacing:.08em;color:#fff;background:#08080a;border:1px solid var(--red);padding:6px 9px;display:flex;gap:7px;align-items:center}
+.portrait .chip::before{content:"";width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 1.6s infinite}
+.portrait .top{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;font:500 10px var(--mono);color:rgba(255,255,255,.85);letter-spacing:.08em}
+@keyframes pulse{50%{opacity:.25}}
+
+.now{display:flex;flex-direction:column;gap:12px}
+.now h4{margin:0 0 4px;font:500 11px var(--mono);letter-spacing:.14em;color:var(--quiet);text-transform:uppercase}
+.mini{border:1px solid var(--line);background:var(--panel);padding:16px 16px 14px}
+.mini .k{display:flex;justify-content:space-between;gap:8px;font:500 10px var(--mono);letter-spacing:.1em;color:var(--quiet);text-transform:uppercase}
+.mini .k span:last-child{color:var(--red)}
+.mini h3{font-size:17px;letter-spacing:-.02em;margin:8px 0 4px}
+.mini p{font-size:13.5px;color:var(--ink2);margin:0 0 10px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:500 10.5px var(--mono);color:var(--ink2);border:1px solid var(--line2);padding:3px 7px}
+@media (max-width:1000px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.now{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.now h4{grid-column:1/-1}}
+@media (max-width:700px){.hero{grid-template-columns:minmax(0,1fr);padding-block:40px 56px}.portrait{aspect-ratio:16/11}.now{grid-template-columns:minmax(0,1fr)}}
+
+/* sections */
+.sec{border-top:1px solid var(--line);padding-block:72px 96px}
+.idx{font:500 13px var(--mono);color:var(--ink2);letter-spacing:.02em;margin-bottom:46px}
+.idx b{color:var(--ink);font-weight:700}
+.sec h2{font-size:clamp(2rem,4.6vw,3.8rem);line-height:1;margin:12px 0 36px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px}
+.two p{color:var(--ink2);font-size:17px}
+.two p strong{color:var(--ink);font-weight:600}
+.rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rules li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:16px 0;border-bottom:1px solid var(--line)}
+.rules i{font:500 12px var(--mono);font-style:normal;color:var(--red);padding-top:3px}
+.rules b{display:block;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.rules span{color:var(--quiet);font-size:14.5px}
+@media (max-width:800px){.two{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+/* deployments */
+.dep{border:1px solid var(--line);background:var(--panel);padding:30px;margin-bottom:18px;position:relative}
+.dep .tagrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tag{font:700 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:1px solid rgba(255,45,32,.45);padding:4px 8px}
+.tag.off{color:var(--quiet);border-color:var(--line2)}
+.dep h3{font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.05;margin-bottom:8px}
+.dep .when{font:400 12px var(--mono);color:var(--quiet);margin-bottom:22px}
+.dep .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.dep .body p{color:var(--ink2)}
+.dep .body p strong{color:var(--ink);font-weight:600}
+@media (max-width:800px){.dep{padding:22px}.dep .body{grid-template-columns:minmax(0,1fr);gap:0}}
+.flow{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:8px}
+.flow li{border:1px solid var(--line2);padding:12px 12px 10px;min-width:0;background:#0b0b0e}
+.flow i{font:500 10px var(--mono);font-style:normal;color:var(--red)}
+.flow b{display:block;font-weight:600;font-size:15px;margin-top:4px}
+.flow span{display:block;font-size:12.5px;color:var(--quiet);line-height:1.4;margin-top:2px}
+@media (max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot{margin:28px 0 0;border:1px solid var(--line2)}
+figure{margin:0}
+figcaption{font:400 12px/1.5 var(--mono);color:var(--quiet);margin-top:10px;max-width:640px}
+.reel{margin-top:18px;display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,520px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;overscroll-behavior-x:contain;scrollbar-width:thin}
+.reel figure{scroll-snap-align:start}
+.reel img{border:1px solid var(--line)}
+
+/* lab grid */
+.lab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lab div{border:1px solid var(--line);padding:22px;background:var(--panel)}
+.lab i{font:500 11px var(--mono);font-style:normal;color:var(--red)}
+.lab h3{font-size:18px;letter-spacing:-.02em;margin:10px 0 6px}
+.lab p{color:var(--ink2);font-size:14.5px;margin:0}
+@media (max-width:900px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.lab{grid-template-columns:minmax(0,1fr)}}
+
+/* career */
+.career{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.career li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.career .yr{font:500 13px var(--mono);color:var(--quiet);padding-top:3px}
+.career b{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em}
+.career span{color:var(--ink2)}
+.edu{margin-top:30px;color:var(--ink2);max-width:700px}
+@media (max-width:640px){.career li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* contact */
+.contact h2{font-size:clamp(2.6rem,8vw,6.6rem);line-height:.95;max-width:9em}
+.contact h2 b{color:var(--red)}
+.contact p{color:var(--ink2);font-size:18px}
+.contact .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn-red{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--red);padding:14px 18px;border:1px solid var(--red)}
+.btn-red:hover{background:#ff4a3e}
+footer{border-top:1px solid var(--line);padding:22px 0 110px;font:400 12px var(--mono);color:var(--quiet)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* ===== builder overlay ===== */
+html:not(.building) #crew{display:none}
+#crew{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;z-index:60}
+.cur{position:absolute;left:0;top:0;transition:transform .6s var(--ease)}
+.cur svg{display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.box{position:absolute;border:1px solid var(--blue);background:var(--blue-soft);width:0;height:0;transition:width .38s var(--ease),height .38s var(--ease),opacity .35s}
+.box.ghosty{background:transparent;border-style:dashed;opacity:.6}
+.box i{position:absolute;width:6px;height:6px;background:#fff;border:1px solid var(--blue)}
+.box i:nth-child(1){left:-3.5px;top:-3.5px}.box i:nth-child(2){right:-3.5px;top:-3.5px}.box i:nth-child(3){left:-3.5px;bottom:-3.5px}.box i:nth-child(4){right:-3.5px;bottom:-3.5px}
+.box .nm{position:absolute;left:-1px;top:-19px;font:500 10px/1 var(--mono);color:#fff;background:var(--blue);padding:4px 6px;white-space:nowrap}
+.box .sz{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font:500 10px/1 var(--mono);color:#cfe0ff;background:#13233f;border:1px solid rgba(61,139,255,.5);padding:3px 6px;white-space:nowrap}
+
+#dock{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;background:rgba(18,18,22,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:999px;padding:7px 8px 7px 12px;font:500 11.5px var(--mono);color:var(--ink2);box-shadow:0 12px 40px -12px rgba(0,0,0,.8);white-space:nowrap}
+#dock .dots{display:flex}
+#dock .dots span{width:14px;height:14px;border-radius:50%;border:2px solid #121216;margin-left:-5px}
+#dock .dots span:first-child{margin-left:0}
+#dock b{color:var(--ink);font-weight:700}
+#dock .prog{width:70px;height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
+#dock .prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+#dock button{font:500 11px var(--mono);color:var(--ink);background:#22222a;border:1px solid var(--line2);border-radius:999px;padding:6px 11px;cursor:pointer}
+#dock button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#dock button:hover{border-color:rgba(255,255,255,.35)}
+#dock .ico{padding:6px 9px;font-family:system-ui,"Segoe UI Symbol","DejaVu Sans",sans-serif}
+@media (max-width:520px){#dock{gap:8px;font-size:10.5px;padding-left:10px}#dock .prog{width:36px}#dock .hide-s{display:none}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#crew,#dock{display:none}}
+/* arabic */
+h1,h2,h3{letter-spacing:0}
+.hero h1{line-height:1.25}
+.sec h2{line-height:1.2}
+.contact h2{line-height:1.15}
+.eyebrow,.bar nav a,.link,.ghost,.btn-red,.now h4,.mini .k,.tag{letter-spacing:0}
+.stats div{letter-spacing:0}
+.portrait .top,.portrait .chip,.stats b{direction:ltr}
+.portrait .chip{left:auto;right:12px}
+.idx{direction:ltr;text-align:right}
+.logo{white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="crew" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top" data-l="Logo"><i>AA</i>عبدالله العريفي</a>
+    <nav data-l="Nav"><a href="#about">نبذة</a><a href="#work">الأعمال</a><a href="#career">الخبرات</a><a href="#contact">تواصل</a><a href="en.html" lang="en" hreflang="en">EN</a></nav>
+    <span class="loc" data-l="Location">الرياض · السعودية</span>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <div class="eyebrow" data-l="Eyebrow">الموارد البشرية · التدريب والتطوير</div>
+      <h1 data-l="Heading / Hero">أشتغل في الموارد البشرية، وأبني الأدوات اللي <b>صار فريقي يعتمد عليها.</b></h1>
+      <p class="lead" data-l="Text / Lead">أحوّل شغل الموارد البشرية ومكتب المشاريع اليدوي إلى <strong>أنظمة شغّالة</strong>، أبنيها بـ<strong>Claude Code وفريق من وكلاء الذكاء الاصطناعي</strong>. هم يجهّزون، والقرار لإنسان.</p>
+      <div class="acts">
+        <a class="link" href="#work" data-l="Link / Work">شوف الأعمال ←</a>
+        <a class="ghost" href="#about" data-l="Button / About">طريقتي في البناء</a>
+      </div>
+      <div class="stats" data-l="Stats">
+        <div><b>8</b>مشاريع في<br>تقرير واحد</div>
+        <div><b>30<em>+</em></b>موقع<br>متابَع</div>
+        <div><b>5</b>وظائف فُرزت<br>بأداة السير الذاتية</div>
+      </div>
+    </div>
+
+    <div class="portrait" data-l="Frame / Portrait">
+      <div class="top"><span>ID_01</span><span>HR × AI</span></div>
+      <img class="photo" src="img/abdullah.jpg" alt="عبدالله العريفي" width="900" height="900">
+      <div class="chip">#HR_SYSTEMS ACTIVE</div>
+    </div>
+
+    <aside class="now">
+      <h4 data-l="Label / Now">أشتغل عليه الآن</h4>
+      <div class="mini" data-l="Card / Training">
+        <div class="k"><span>01 · التدريب</span><span>قيد التطوير</span></div>
+        <h3>منصة التدريب</h3>
+        <p>مسار واحد من أول طلب تدريب إلى قياس أثره.</p>
+        <div class="chips"><span>Claude Code</span><span>وكلاء AI</span><span>مراجعة بشرية</span></div>
+      </div>
+      <div class="mini" data-l="Card / Self-service">
+        <div class="k"><span>02 · الموارد البشرية</span><span>نموذج أولي</span></div>
+        <h3>الخدمات الذاتية</h3>
+        <p>أسئلة السياسات المتكررة تنجاب بدون انتظار الموارد البشرية.</p>
+        <div class="chips"><span>مساعد AI</span><span>مراجعة بشرية</span></div>
+      </div>
+      <div class="mini" data-l="Card / Sales">
+        <div class="k"><span>03 · المبيعات</span><span style="color:var(--quiet)">منجز</span></div>
+        <h3>منصة المبيعات</h3>
+        <p>تلقى العملاء المحتملين وتكتب رسائل التواصل باللهجة السعودية، وتتابعهم تلقائياً.</p>
+        <div class="chips"><span>Next.js</span><span>Prisma</span><span>Claude API</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="idx" data-l="Index / 01"><b>01</b> / 05</div>
+    <div class="eyebrow" data-l="Eyebrow / Profile">نبذة</div>
+    <h2 data-l="Heading / About">الخلفية والفلسفة</h2>
+    <div class="two">
+      <div>
+        <p data-l="Text / Story">ثلاث سنوات بين عمليات الموارد البشرية ومكتب إدارة المشاريع علّمتني وين تروح الساعات: قراءة السير الذاتية وحدة وحدة، ملاحقة التقارير من موقع لموقع، والإجابة على نفس سؤال السياسة مرة بعد مرة.</p>
+        <p data-l="Text / Method">ما أبرمج بالطريقة التقليدية. أصمم العملية أول، بعدين أبنيها بـClaude Code وفريق وكلاء، لكل وكيل دوره وقواعده. <strong>الوكلاء يجهّزون، والقرار يبقى لإنسان.</strong></p>
+        <p data-l="Text / Languages">بكالوريوس إدارة أعمال، تخصص مالية. أشتغل بالعربي والإنجليزي.</p>
+      </div>
+      <ul class="rules">
+        <li data-l="Rule / 01"><i>01</i><div><b>العملية قبل النظام</b><span>أرسم كيف يمشي الشغل فعلاً قبل ما ينبني أي شي.</span></div></li>
+        <li data-l="Rule / 02"><i>02</i><div><b>إنسان يعتمد</b><span>كل رسالة أو ترتيب أو قرار يجهّزه وكيل، يراجعه شخص من الموارد البشرية.</span></div></li>
+        <li data-l="Rule / 03"><i>03</i><div><b>السياسة تصير قواعد</b><span>سياسات الشركة تتحول إلى قواعد في النظام، فتبقى الإجابات ثابتة.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="idx" data-l="Index / 02"><b>02</b> / 05</div>
+    <div class="eyebrow" data-l="Eyebrow / Work">أعمال مختارة</div>
+    <h2 data-l="Heading / Work">أبرز المشاريع</h2>
+
+    <article class="dep" data-l="Card / Training platform">
+      <div class="tagrow"><span class="tag">قيد التطوير</span></div>
+      <h3>منصة تدريب، من الطلب إلى الأثر</h3>
+      <div class="when">التدريب والتطوير · 2026</div>
+      <div class="body">
+        <p>طلبات التدريب ومتابعتها وقياس أثرها عادةً موزعة بين ملفات وسلاسل إيميلات. أشتغل على مسار واحد يمشي مع التدريب من أول طلب إلى قياس أثره.</p>
+        <p>بعد كل تدريب، يجهّز الذكاء الاصطناعي رسائل المتابعة للموظف ومديره. <strong>أخصائي موارد بشرية يراجع كل رسالة قبل ما تطلع.</strong></p>
+      </div>
+      <ol class="flow" style="--n:3">
+        <li data-l="Step / Request"><i>01</i><b>الطلب</b><span>تُرفع الحاجة التدريبية وتُتابع</span></li>
+        <li data-l="Step / Follow up"><i>02</i><b>المتابعة</b><span>AI يجهّز الرسائل، والموارد البشرية تراجع</span></li>
+        <li data-l="Step / Measure"><i>03</i><b>القياس</b><span>يُقاس الأثر بعد التدريب</span></li>
+      </ol>
+    </article>
+
+    <article class="dep" data-l="Card / Self-service">
+      <div class="tagrow"><span class="tag">نموذج أولي</span></div>
+      <h3>خدمات ذاتية تعرف السياسة</h3>
+      <div class="when">فكرة ونموذج أولي · 2026</div>
+      <div class="body">
+        <p>كثير من طلبات الموارد البشرية أسئلة روتينية عن السياسات، ومع ذلك كل واحد منها ينتظر أحد يرد عليه. أبني نموذج خدمات ذاتية يطبّق السياسة المكتوبة على الطلبات الروتينية.</p>
+        <p>مساعد ذكاء اصطناعي يجاوب على أسئلة السياسات الشائعة، وأي شي غير واضح يروح لشخص من الموارد البشرية.</p>
+      </div>
+    </article>
+
+    <article class="dep" data-l="Card / CV screening">
+      <div class="tagrow"><span class="tag off">منجز · 2025</span></div>
+      <h3>فرز السير الذاتية مباشرة من نموذج التقديم</h3>
+      <div class="when">التوظيف في شركة مقاولات · 2025</div>
+      <div class="body">
+        <p>المتقدمين يقدّمون عبر نموذج إلكتروني، وبعدها الموارد البشرية تنزّل كل سيرة وتقراها، عربي أو إنجليزي، وبعضها ممسوح ضوئياً. أشرفت على بناء منصة تسحب كل سيرة من النموذج، تقراها حتى لو ممسوحة، تستبعد اللي ناقصها متطلبات الوظيفة الأساسية، وترتّب الباقي.</p>
+        <p>الموارد البشرية تفتح قائمة مختصرة بدل مجلد كامل. استخدمناها لخمس وظائف.</p>
+      </div>
+      <ol class="flow">
+        <li data-l="Step / Apply"><i>01</i><b>التقديم</b><span>المتقدم يعبّي النموذج</span></li>
+        <li data-l="Step / Collect"><i>02</i><b>الجمع</b><span>السيرة تُسحب تلقائياً</span></li>
+        <li data-l="Step / Read"><i>03</i><b>القراءة</b><span>OCR عربي وإنجليزي</span></li>
+        <li data-l="Step / Filter"><i>04</i><b>الفلترة</b><span>فحص المتطلبات الأساسية</span></li>
+        <li data-l="Step / Rank"><i>05</i><b>الترتيب</b><span>تقييم مقابل الوظيفة</span></li>
+        <li data-l="Step / Decide"><i>06</i><b>القرار</b><span>الموارد البشرية تراجع القائمة</span></li>
+      </ol>
+    </article>
+
+    <article class="dep" data-l="Card / PMO reporting">
+      <div class="tagrow"><span class="tag off">منجز · 2025–2026</span></div>
+      <h3>تقرير واحد لثمانية مشاريع وأكثر من ثلاثين موقع</h3>
+      <div class="when">مكتب إدارة المشاريع في شركة مقاولات · 2025 إلى 2026</div>
+      <div class="body">
+        <p>ثمانية مشاريع تشتغل بنفس الوقت على أكثر من ثلاثين موقع، وكل موقع يرسل تقريره بصيغته. تجهيز الصورة الأسبوعية للإدارة كان يعني نسخ يدوي بين الملفات.</p>
+        <p>بنيت تقارير يومية وأسبوعية تفاعلية بـHTML تجمع كل موقع تحت مشروعه وكل المشاريع في صفحة واحدة، بالإنجاز والحالة والمشاكل المفتوحة. وحلّت محل الملفات الثابتة.</p>
+      </div>
+    </article>
+
+    <article class="dep" data-l="Card / Sales platform">
+      <div class="tagrow"><span class="tag off">منجز · 2026</span><span class="tag off">Next.js · Prisma · Claude API</span></div>
+      <h3>منصة مبيعات تدوّر العملاء بنفسها</h3>
+      <div class="when">لشركة خدمات أعمال · 2026</div>
+      <div class="body">
+        <p>برّا الموارد البشرية، بنيت منصة ويب لشركة تقدّم خدمات للمقاولين والمطورين والمصانع. تبحث في الخرائط وأدلة الأعمال عن عملاء محتملين، تستنتج وش تحتاج كل شركة غالباً، وتكتب أول رسالة واتساب وإيميل وسكربت مكالمة باللهجة السعودية.</p>
+        <p>الطيار الآلي يشتغل طول الدوام: يلقى شركات جديدة، يرسل على دفعات صغيرة، يتابع اللي ما ردّوا، يقرا الردود، يحجز الاستشارات، ويرسل ملخص بنهاية اليوم.</p>
+      </div>
+      <figure class="shot" data-l="Image / Dashboard"><img src="img/sales-dashboard.jpg" alt="لوحة المبيعات في المنصة ببيانات تجريبية" width="1440" height="900" loading="lazy"></figure>
+      <figcaption data-l="Caption">لوحة المبيعات ببيانات تجريبية. الأسماء والأرقام في الشاشة ليست نتائج حقيقية.</figcaption>
+      <div class="reel" tabindex="0" aria-label="شاشات إضافية من منصة المبيعات" data-l="Gallery / Screens">
+        <figure><img src="img/sales-agent.jpg" alt="شاشة الوكيل اللي يحلل الشركة ويكتب الرسائل" width="1440" height="900" loading="lazy"><figcaption>الوكيل يقرا الشركة، يحدد حاجتها المتوقعة، ويكتب رسالة واتساب وإيميل وسكربت مكالمة.</figcaption></figure>
+        <figure><img src="img/sales-crm.jpg" alt="لوحة مسار المبيعات" width="1440" height="900" loading="lazy"><figcaption>مسار المبيعات. الشركات تنتقل من جديد إلى مغلق، وردودها على بطاقاتها.</figcaption></figure>
+        <figure><img src="img/sales-scraper.jpg" alt="شاشة البحث عن العملاء" width="1440" height="900" loading="lazy"><figcaption>البحث عن العملاء من ثلاث مصادر، مع فلترة بالمدينة والقطاع.</figcaption></figure>
+        <figure><img src="img/sales-inbox.jpg" alt="ردود واتساب التلقائية" width="1440" height="900" loading="lazy"><figcaption>ردود واتساب تلقائية مبنية على ملاحظات خدمات الشركة نفسها، مع حجز الاستشارة.</figcaption></figure>
+      </div>
+    </article>
+  </section>
+
+  <section class="sec">
+    <div class="idx" data-l="Index / 03"><b>03</b> / 05</div>
+    <div class="eyebrow" data-l="Eyebrow / Lab">بنيت أيضاً</div>
+    <h2 data-l="Heading / Lab">المختبر</h2>
+    <div class="lab">
+      <div data-l="Tile / Tenders"><i>01</i><h3>رادار المنافسات</h3><p>تطبيق ويب يتابع فرص المنافسات من منصة اعتماد، ويتابع كل وحدة قبل موعدها.</p></div>
+      <div data-l="Tile / Outreach"><i>02</i><h3>تواصل آلي على Make.com</h3><p>مسار تواصل B2B آلي يجهّز الإيميلات ويرسلها ويسجّلها مع ردودها.</p></div>
+      <div data-l="Tile / Websites"><i>03</i><h3>مواقع ثنائية اللغة</h3><p>مواقع عربي وإنجليزي بتخطيط كامل من اليمين لليسار، ولكل موقع دليل هوية مختصر.</p></div>
+      <div data-l="Tile / Agent team"><i>04</i><h3>فريق وكلائي الخاص</h3><p>وكلاء للمحتوى والبحث والفيديو والتخطيط، لكل واحد دوره وقواعده. هم يجهّزون، وأنا أعتمد.</p></div>
+      <div data-l="Tile / Plan"><i>05</i><h3>أول خطة لإدارة</h3><p>أول خطة استراتيجية وتشغيلية لإدارتي، مع طريقة موثّقة لمتابعة القرارات.</p></div>
+      <div data-l="Tile / This page"><i>06</i><h3>هذي الصفحة</h3><p>مبنية بـClaude Code. اضغط ↺ تحت عشان تشوف فريق الوكلاء يركّبها. هذا عرض توضيحي، مو نظام حي.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="career">
+    <div class="idx" data-l="Index / 04"><b>04</b> / 05</div>
+    <div class="eyebrow" data-l="Eyebrow / Career">الخبرات</div>
+    <h2 data-l="Heading / Career">وين اشتغلت</h2>
+    <ol class="career">
+      <li data-l="Row / 2026"><span class="yr">2026 — الآن</span><div><b>أخصائي شؤون إدارية مبتدئ</b><span>الموارد البشرية، التدريب والتطوير. عروض وملخصات تنفيذية للإدارة.</span></div></li>
+      <li data-l="Row / 2025"><span class="yr">2025 — 2026</span><div><b>منسق متابعة أول، مكتب المشاريع والحوكمة</b><span>شركة مقاولات. تقارير ثمانية مشاريع، أدوات ذكاء اصطناعي للإدارة، اجتماعات عملاء وزيارات مواقع.</span></div></li>
+      <li data-l="Row / 2023"><span class="yr">2023 — 2025</span><div><b>مساعد عمليات وشؤون إدارية</b><span>نفس الشركة، دوام جزئي. ملفات الموارد البشرية والامتثال في قوى ومدد ومقيم والتأمينات، استقبال الموظفين الجدد، التأمين الطبي، ورصد المنافسات يومياً.</span></div></li>
+      <li data-l="Row / Intern"><span class="yr">2023</span><div><b>متدرب إداري</b><span>شركة استثمار. تنسيق ومستندات وتقارير.</span></div></li>
+    </ol>
+    <p class="edu" data-l="Text / Education">بكالوريوس إدارة أعمال تخصص مالية، جامعة شقراء، 2025. دورات حديثة: مقدمة في وكلاء الذكاء الاصطناعي (Udemy، 2026)، أتمتة العمليات (Make Academy)، وتخطيط الموارد البشرية الاستراتيجي (المؤسسة العامة للتدريب التقني والمهني).</p>
+  </section>
+
+  <section class="sec contact" id="contact">
+    <div class="idx" data-l="Index / 05"><b>05</b> / 05</div>
+    <h2 data-l="Heading / Contact">خلّنا نبني <b>اللي بعده.</b></h2>
+    <p data-l="Text / Contact">راسلني على <span dir="ltr">alarifi.j.abdullah@gmail.com</span> أو اتصل على <span dir="ltr">+966 50 144 4443</span>.</p>
+    <div class="row" data-l="Buttons / Contact">
+      <a class="btn-red" href="mailto:alarifi.j.abdullah@gmail.com">راسلني ←</a>
+      <a class="ghost" href="https://www.linkedin.com/in/abdullah-alarifi-sa" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>عبدالله العريفي · الرياض · 2026</span><span>ركّبها الوكلاء، واعتمدها إنسان</span></div></footer>
+
+<div id="dock" role="group" aria-label="عرض البناء">
+  <span class="dots" id="dots"></span>
+  <span><b id="nA">0</b> وكلاء</span>
+  <span><b id="nL">0</b> / <span id="tL">0</span><span class="hide-s"> طبقة</span></span>
+  <span class="prog"><i id="pr"></i></span>
+  <button id="tour" aria-pressed="false">جولة</button>
+  <button id="again" class="ico" title="أعد البناء" aria-label="أعد بناء الصفحة">↺</button>
+</div>
+<script>
+(()=>{
+const root=document.documentElement;
+const layers=[...document.querySelectorAll('[data-l]')];
+const $=id=>document.getElementById(id);
+$('tL').textContent=layers.length;
+layers.forEach(l=>l.classList.add('built'));$('nL').textContent=layers.length;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+
+const crew=$('crew');
+const palette=['#ff2d20','#3d8bff','#3ddc84','#ffb547','#d36bff','#ff6fae','#5ee7ff','#f3f1ec','#a3e635','#ff8a3d'];
+const N=innerWidth<700?5:10;
+$('nA').textContent=N;
+palette.slice(0,4).forEach(c=>{const s=document.createElement('span');s.style.background=c;$('dots').append(s)});
+const svg=c=>'<svg width="15" height="19" viewBox="0 0 18 22"><path d="M1 1l15.5 9.2-6.9 1.6 4 8-2.9 1.4-4-8L1 18.4z" fill="'+c+'" stroke="#08080a" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const docRect=el=>{const r=el.getBoundingClientRect();return{x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height,top:r.top,bottom:r.bottom}};
+
+const agents=[...Array(N)].map((_,i)=>{const el=document.createElement('div');el.className='cur';el.innerHTML=svg(palette[i]);crew.append(el);
+  const a={el,x:innerWidth*(.15+.7*Math.random()),y:scrollY+innerHeight*(.2+.6*Math.random())};el.style.transition='none';el.style.transform=`translate(${a.x}px,${a.y}px)`;return a});
+const move=async(a,x,y,d)=>{a.el.style.transition=`transform ${d}ms cubic-bezier(.22,1,.36,1)`;a.el.style.transform=`translate(${x}px,${y}px)`;a.x=x;a.y=y;await sleep(d)};
+
+let built=layers.length,gen=0;
+const update=()=>{$('nL').textContent=built;$('pr').style.width=(built/layers.length*100)+'%'};
+const ready=l=>{if(l.classList.contains('built')||l._claim===gen)return false;const p=l.parentElement&&l.parentElement.closest('[data-l]');return !p||p.classList.contains('built')};
+const next=()=>{const lim=innerHeight*1.05;let above=null;for(const l of layers){if(!ready(l))continue;const r=l.getBoundingClientRect();if(r.top<lim&&r.bottom>0)return l;if(r.bottom<=0&&!above)above=l}return above};
+const rush=()=>{let n=0;for(const l of layers){if(l.classList.contains('built'))continue;const r=l.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)n++}return n>N?.45:1};
+
+const box=(r,name,ghost)=>{const b=document.createElement('div');b.className='box'+(ghost?' ghosty':'');b.style.left=r.x+'px';b.style.top=r.y+'px';
+  b.innerHTML='<i></i><i></i><i></i><i></i>'+(ghost?'':'<span class="nm"></span><span class="sz"></span>');
+  if(!ghost){b.querySelector('.nm').textContent=name;b.querySelector('.sz').textContent=Math.round(r.w)+' × '+Math.round(r.h)}
+  crew.append(b);requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.width=r.w+'px';b.style.height=r.h+'px'}));return b};
+
+const worker=async(a,g)=>{
+  while(g===gen){
+    const l=next();
+    if(!l){
+      if(built>=layers.length){await idle(a,g);continue}
+      if(Math.random()<.35)await move(a,innerWidth*(.1+.75*Math.random()),scrollY+innerHeight*(.15+.7*Math.random()),900);
+      await sleep(250);continue}
+    l._claim=g;
+    const k=rush();
+    let r=docRect(l);
+    await move(a,r.x+Math.min(r.w*.15,40)*Math.random(),r.y,(380+Math.random()*320)*k);
+    if(g!==gen)return;
+    r=docRect(l);
+    const b=box(r,l.dataset.l);
+    await move(a,r.x+r.w-4,r.y+r.h-4,380*k);
+    await sleep((120+Math.random()*200)*k);
+    if(g!==gen){b.remove();return}
+    l.classList.add('built');built++;update();
+    await sleep(260);b.style.opacity=0;setTimeout(()=>b.remove(),400);
+  }};
+const idle=async(a,g)=>{
+  const vis=layers.filter(l=>{const r=l.getBoundingClientRect();return r.top>70&&r.bottom<innerHeight-70&&r.width>0&&r.width<innerWidth*.9});
+  if(!vis.length){await sleep(800);return}
+  const l=vis[Math.random()*vis.length|0];const r=docRect(l);
+  await move(a,r.x+r.w*Math.random()*.8,r.y+Math.min(r.h,60)*Math.random(),900+Math.random()*900);
+  if(g!==gen||Math.random()<.6){await sleep(1200+Math.random()*2400);return}
+  const b=box(r,'',true);await sleep(1100);b.style.opacity=0;setTimeout(()=>b.remove(),400);await sleep(1500+Math.random()*2000)};
+
+const start=()=>{gen++;const g=gen;agents.forEach((a,i)=>setTimeout(()=>worker(a,g),i*120))};
+update();
+
+const rebuild=()=>{root.classList.add('building');gen++;crew.querySelectorAll('.box').forEach(b=>b.remove());layers.forEach(l=>{l.classList.remove('built');l._claim=0});built=0;update();scrollTo({top:0,behavior:'instant'});setTimeout(start,300)};
+$('again').onclick=rebuild;
+
+/* tour: scroll on through the page while the crew builds it */
+let touring=false,raf=0,lastT=0;
+const tourBtn=$('tour');
+const setTour=v=>{touring=v;tourBtn.setAttribute('aria-pressed',v);tourBtn.textContent=v?'جارية':'جولة';if(v){if(built>=layers.length)rebuild();lastT=performance.now();raf=requestAnimationFrame(step)}else cancelAnimationFrame(raf)};
+const step=now=>{if(!touring)return;const dt=Math.min(50,now-lastT);lastT=now;
+  const pending=layers.some(l=>!l.classList.contains('built')&&l.getBoundingClientRect().top<innerHeight*.85);
+  if(!pending)scrollBy(0,dt*.09);
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){setTour(false);return}
+  raf=requestAnimationFrame(step)};
+tourBtn.onclick=()=>setTour(!touring);
+['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,()=>touring&&setTour(false),{passive:true}));
+})();
+</script>
+</body>
+</html>
