@@ -96,7 +96,7 @@ html[lang=en] .hero h1{line-height:.98}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
 .card:hover .shot img{transform:scale(1.035)}
 .st{font:700 12px var(--mono);padding:5px 9px;border-radius:3px;background:rgba(8,8,10,.86);color:var(--ink);border:1px solid var(--line2);white-space:nowrap}
-.st.done{background:var(--red);border-color:var(--red);color:#0b0b0d}
+.st.live{background:var(--red);border-color:var(--red);color:#0b0b0d}
 .shot .st{position:absolute;inset-block-start:12px;inset-inline-start:12px}
 .clip{position:absolute;inset-block-end:12px;inset-inline-start:12px;font:500 12px var(--mono);background:rgba(8,8,10,.86);border:1px solid var(--line2);padding:5px 9px;border-radius:3px;display:flex;gap:6px;align-items:center}
 .clip::before{content:"";border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent var(--red)}
@@ -307,7 +307,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 (()=>{
 const $=id=>document.getElementById(id), H=document.documentElement;
 const CATS={platforms:{ar:'المنصات والأتمتة',en:'Platforms & automation'},web:{ar:'تصميم وتطوير المواقع',en:'Web design & development'},video:{ar:'الفيديو والموشن',en:'Video & motion'},three:{ar:'التصميم ثلاثي الأبعاد',en:'3D design'}};
-const ST={done:{ar:'منجز',en:'Completed'},exp:{ar:'تجربة',en:'Experiment'},proto:{ar:'نموذج أولي',en:'Prototype'},dev:{ar:'قيد التطوير',en:'In development'}};
+const ST={live:{ar:'موقع منشور',en:'Live site'},complete:{ar:'تصميم مكتمل',en:'Completed design'},built:{ar:'بناء مكتمل',en:'Completed build'},preview:{ar:'معاينة تجريبية',en:'Preview build'}};
 const UI={
  ar:{all:'الكل',role:'دوري',clip:'مقطع',more:n=>`عرض بقية الأعمال (${n})`,less:'عرض أقل',copy:'نسخ الرابط',close:'إغلاق ✕',copied:'تم نسخ الرابط',copyFail:'انسخ الرابط من شريط العنوان',idea:'الفكرة',sol:'الحل',myrole:'دوري',result:'النتيجة',visit:'فتح المعاينة ↗',silent:'مقطع صامت · اضغط للتشغيل',lang:'EN',langLabel:'Switch to English',stop:'إيقاف وإظهار الصفحة',building:'عرض توضيحي لبناء الصفحة',title:'عبدالله العريفي · Abdullah Alarifi',open:'عرض تفاصيل'},
  en:{all:'All',role:'Role',clip:'Clip',more:n=>`Show the rest (${n})`,less:'Show less',copy:'Copy link',close:'Close ✕',copied:'Link copied',copyFail:'Copy the link from the address bar',idea:'The idea',sol:'The solution',myrole:'My role',result:'Result',visit:'Open preview ↗',silent:'Silent clip · press to play',lang:'عربي',langLabel:'التبديل إلى العربية',stop:'Stop and show the page',building:'Illustrative build demo',title:'Abdullah Alarifi · عبدالله العريفي',open:'View details:'}
@@ -315,71 +315,75 @@ const UI={
 const M=(n,alt)=>({src:`media/${n}.webp`,ar:alt[0],en:alt[1]});
 const V=(n,poster,alt)=>({video:`media/${n}.mp4`,src:`media/${n}-poster.webp`,ar:alt[0],en:alt[1]});
 const P=[
- {id:'sales',cat:'platforms',st:'done',w:'w8',pos:'50% 0',feat:1,tools:['Next.js','Prisma','Claude API'],
+ {id:'sales',cat:'platforms',st:'built',w:'w8',pos:'50% 0',feat:1,tools:['Next.js','Prisma','Claude API'],
   media:[M('sales-dashboard',['لوحة المبيعات، ببيانات تجريبية','Sales dashboard, demo data']),M('sales-agent',['الوكيل يحلل الشركة ويصوغ الرسائل','The agent analyses a company and drafts the messages']),M('sales-crm',['مسار المبيعات من عميل جديد إلى صفقة مغلقة','The pipeline, from new lead to closed']),M('sales-scraper',['البحث عن العملاء المحتملين حسب المدينة والقطاع','Prospect search by city and sector']),M('sales-inbox',['ردود واتساب الآلية مع حجز الاستشارة','Automatic WhatsApp replies with consultation booking'])],
   ar:{t:'منصة مبيعات تستقطب العملاء آليًا',l:'تبحث عن العملاء المحتملين، وتصوغ رسائل التواصل، وتتابعها.',r:'تحليل المتطلبات وتصميم التجربة والبناء',
-   idea:'شركة خدمات أعمال تبيع للمقاولين والمطورين والمصانع، وكان البحث عن العملاء وصياغة الرسائل الأولى يستهلكان معظم وقت الفريق.',
+   idea:'شركة خدمات أعمال تبيع للمقاولين والمطورين والمصانع، والبحث عن العملاء وصياغة الرسائل الأولى عمل يدوي متكرر.',
    sol:'منصة ويب تبحث في الخرائط وأدلة الأعمال عن العملاء المحتملين، وتحدد الاحتياج المرجّح لكل شركة، ثم تصوغ رسالة واتساب وبريدًا إلكترونيًا ونص مكالمة باللهجة السعودية. وفي وضع التشغيل الآلي ترسل على دفعات صغيرة، وتتابع من لم يرد، وتقرأ الردود، وتحجز الاستشارات، وترسل ملخصًا في نهاية اليوم.',
-   role:'حددتُ سير العمل وقواعد التواصل، وصممت الشاشات، وبنيت المنصة باستخدام Claude Code، ثم اختبرتها وراجعت مخرجاتها. الذكاء الاصطناعي هنا جزء من المنتج نفسه (تحليل الشركات وصياغة الرسائل) ومن طريقة بنائه.',
-   note:'الشاشات معروضة ببيانات تجريبية؛ الأسماء والأرقام الظاهرة ليست نتائج حقيقية.'},
+   role:'حددتُ سير العمل وقواعد التواصل، وصممت الشاشات، وبنيت المنصة باستخدام Claude Code. الذكاء الاصطناعي هنا جزء من المنتج نفسه (تحليل الشركات وصياغة الرسائل) ومن طريقة بنائه.',
+   note:'المنصة مكتملة البناء ومعروضة هنا ببيانات تجريبية؛ الأسماء والأرقام الظاهرة ليست نتائج حقيقية.'},
   en:{t:'A sales platform that prospects on its own',l:'It finds prospects, drafts the outreach and follows up.',r:'Requirements, experience design and build',
-   idea:'A business-services firm sells to contractors, developers and factories, and finding prospects and writing the first messages took up most of the team\'s time.',
+   idea:'A business-services firm sells to contractors, developers and factories, and finding prospects and writing the first messages is repetitive manual work.',
    sol:'A web platform that searches maps and business directories for prospects, works out what each company most likely needs, then drafts a WhatsApp message, an email and a call script in Saudi Arabic. In autopilot mode it sends in small batches, follows up with anyone who went quiet, reads the replies, books consultations and sends a summary at the end of the day.',
-   role:'I defined the workflow and the outreach rules, designed the screens, built the platform with Claude Code, then tested it and reviewed what it produced. AI is part of the product itself (analysing companies and drafting messages) and part of how it was built.',
-   note:'Screens are shown with demo data; the names and figures on them are not real results.'}},
- {id:'green',cat:'web',st:'done',w:'w4',pos:'100% 0',feat:1,link:'https://alarifijabdullah-byte.github.io/green-riyadh-site/',tools:['HTML · CSS · JavaScript','Three.js'],
+   role:'I defined the workflow and the outreach rules, designed the screens, and built the platform with Claude Code. AI is part of the product itself (analysing companies and drafting messages) and part of how it was built.',
+   note:'The build is complete and shown here with demo data; the names and figures on screen are not real results.'}},
+ {id:'green',cat:'web',st:'complete',w:'w4',pos:'100% 0',feat:1,link:'https://alarifijabdullah-byte.github.io/green-riyadh-site/',tools:['HTML · CSS · JavaScript','Three.js'],
   media:[V('green','green-0',['جولة في الموقع','A scroll through the site']),M('green-0',['الواجهة الرئيسية بشجرة جسيمات تفاعلية','The landing screen with an interactive particle tree']),M('green-1',['طريقة العمل مع المشروع','How a project is handled']),M('green-2',['شبكة التوريد على الخريطة','The supply network on a map']),M('green-3',['كتالوج الأصناف','The species catalogue']),M('green-4',['قسم من أرض جافة إلى مساحة خضراء','The dry-land-to-green section'])],
   ar:{t:'الرياض الخضراء',l:'موقع بلغتين لمورّد أشجار وشتلات بالجملة لمشاريع التشجير.',r:'تصميم الموقع وتطويره',
    idea:'مورّد يخدم المقاولين والمطورين ومشاريع التشجير، ويحتاج واجهة تعرض الأصناف وتستقبل طلبات التسعير بوضوح.',
    sol:'موقع بالعربية والإنجليزية يضم كتالوجًا للأصناف، وخريطة لشبكة التوريد، وشرحًا لمراحل العمل، ونموذجًا لطلب التسعير يصل عبر واتساب، مع شجرة جسيمات تفاعلية في الواجهة.',
-   role:'وضعت بنية الصفحات والمحتوى، وصممت الواجهة، وطوّرت الموقع باستخدام Claude Code، ثم راجعته على الجوال وسطح المكتب.'},
+   role:'وضعت بنية الصفحات والمحتوى، وصممت الواجهة، وطوّرت الموقع باستخدام Claude Code.',
+   note:'تصميم مكتمل معروض على رابط معاينة.'},
   en:{t:'Green Riyadh',l:'A bilingual site for a wholesale tree and seedling supplier.',r:'Site design and development',
    idea:'A supplier serving contractors, developers and planting projects needed a front door that shows its species and takes quote requests clearly.',
    sol:'An Arabic and English site with a species catalogue, a map of the supply network, a walkthrough of how a project runs, and a quote form that arrives over WhatsApp, opened by an interactive particle tree.',
-   role:'I set the page structure and content, designed the interface, developed the site with Claude Code, then reviewed it on mobile and desktop.'}},
- {id:'vigil',cat:'web',st:'done',w:'w4',pos:'100% 0',feat:1,link:'https://alarifijabdullah-byte.github.io/vigil-studio/',tools:['HTML · CSS · JavaScript','Three.js','GSAP'],
+   role:'I set the page structure and content, designed the interface, and developed the site with Claude Code.',
+   note:'A completed design, shown on a preview link.'}},
+ {id:'vigil',cat:'web',st:'live',w:'w4',pos:'100% 0',feat:1,link:'https://alarifijabdullah-byte.github.io/vigil-studio/',tools:['HTML · CSS · JavaScript','Three.js','GSAP'],
   media:[V('vigil','vigil-0',['جولة في الموقع','A scroll through the site']),M('vigil-0',['الواجهة بحروف ثلاثية الأبعاد','The landing screen with 3D lettering']),M('vigil-1',['التعريف بالاستوديو','The studio introduction']),M('vigil-2',['قسم الأعمال المختارة','Selected work section']),M('vigil-3',['قائمة الخدمات','The services list']),M('vigil-4',['منهجية العمل','The process section'])],
   ar:{t:'موقع استوديو فيجل',l:'موقع استوديو إبداعي بواجهة ثلاثية الأبعاد وهوية برتقالية جريئة.',r:'الهوية وتصميم الموقع وتطويره',
-   idea:'فيجل استوديو إبداعي مستقل أسسته في الرياض، واحتاج موقعًا يعرّف بخدماته وأعماله بهوية واضحة.',
+   idea:'فيجل استوديو إبداعي أديره في الرياض، واحتاج موقعًا يعرّف بخدماته وأعماله بهوية واضحة.',
    sol:'موقع بالعربية والإنجليزية تتصدره حروف ثلاثية الأبعاد تتحرك مع المؤشر، ثم الخدمات والأعمال ومنهجية العمل، وينتهي بتواصل مباشر عبر واتساب.',
-   role:'حددت الهوية والمحتوى، وأخرجت التصميم، وطوّرت الموقع باستخدام Claude Code، وراجعت الحركة والأداء.'},
+   role:'حددت اتجاه الهوية والمحتوى، وطوّرت الموقع باستخدام Claude Code.'},
   en:{t:'Vigil studio website',l:'A creative studio site with a 3D landing screen and a bold orange identity.',r:'Identity, site design and development',
-   idea:'Vigil is an independent creative studio I founded in Riyadh, and it needed a site that presents its services and work with a clear identity.',
+   idea:'Vigil is a creative studio I run in Riyadh, and it needed a site that presents its services and work with a clear identity.',
    sol:'An Arabic and English site led by 3D lettering that reacts to the cursor, followed by services, work and process, ending in direct contact over WhatsApp.',
-   role:'I set the identity and content, directed the design, developed the site with Claude Code, and reviewed motion and performance.'}},
- {id:'studio3d',cat:'three',st:'done',w:'w8',pos:'50% 50%',feat:1,tools:['Three.js','WebGL'],
+   role:'I set the identity direction and the content, and developed the site with Claude Code.'}},
+ {id:'studio3d',cat:'three',st:'complete',w:'w8',pos:'50% 50%',feat:1,tools:['Three.js','WebGL'],
   media:[V('pixel','pixel-0',['المشهد بنسخة الغروب','The scene, sunset version']),V('night','pixel-1',['المشهد بالنسخة الليلية','The scene, night version']),M('pixel-0',['لقطة ثابتة، نسخة الغروب','Still, sunset version']),M('pixel-1',['لقطة ثابتة، النسخة الليلية','Still, night version'])],
   ar:{t:'استوديو فيجل: مشهد ثلاثي الأبعاد حي',l:'مشهد استوديو ثلاثي الأبعاد يعمل خلفيةً متحركة للحاسوب، بنسختين.',r:'الفكرة والإخراج الفني والبناء',
    idea:'خلفية حية لسطح المكتب تحمل هوية الاستوديو بدل صورة ثابتة.',
    sol:'مشهد لغرفة استوديو مبني بالكود: كاميرا تتحرك ببطء، وإضاءة، وشاشات مونتاج، وساعة وتاريخ حيّان. نسخة بألوان الغروب ونسخة ليلية، وتعمل على Wallpaper Engine وLively Wallpaper.',
-   role:'وضعت فكرة المشهد وعناصره وألوانه، وبنيته بالكود باستخدام Three.js بمساعدة Claude Code، وضبطت الكاميرا والإضاءة حتى استقر الشكل النهائي.'},
+   role:'وضعت فكرة المشهد وعناصره وألوانه، وبنيته بالكود باستخدام Three.js بمساعدة Claude Code.'},
   en:{t:'Vigil studio: a live 3D scene',l:'A 3D studio scene that runs as an animated desktop wallpaper, in two versions.',r:'Concept, art direction and build',
    idea:'A live desktop wallpaper that carries the studio\'s identity instead of a still image.',
    sol:'A studio room built in code: a slowly moving camera, lighting, editing monitors and a live clock and date. One version in sunset colours and one at night, both running on Wallpaper Engine and Lively Wallpaper.',
-   role:'I came up with the scene, its elements and colours, built it in code with Three.js with help from Claude Code, and tuned the camera and lighting until the final look settled.'}},
- {id:'regalex',cat:'web',st:'done',w:'w6',pos:'100% 0',feat:1,link:'https://alarifijabdullah-byte.github.io/regalex/',tools:['HTML · CSS · JavaScript','GSAP'],
+   role:'I came up with the scene, its elements and colours, built it in code with Three.js with help from Claude Code.'}},
+ {id:'regalex',cat:'web',st:'complete',w:'w6',pos:'100% 0',feat:1,link:'https://alarifijabdullah-byte.github.io/regalex/',tools:['HTML · CSS · JavaScript','GSAP'],
   media:[V('regalex','regalex-0',['جولة في الموقع','A scroll through the site']),M('regalex-0',['الواجهة الرئيسية','The landing screen']),M('regalex-1',['قسم الخدمات','The services section']),M('regalex-2',['الأسطول','The fleet']),M('regalex-3',['خريطة التغطية','The coverage map']),M('regalex-4',['لماذا ريجالكس','Why Regalex'])],
   ar:{t:'ريجالكس',l:'موقع وملف تعريفي لشركة نقل بضائع في الرياض.',r:'تصميم الموقع وتطويره',
    idea:'شركة نقل تحتاج حضورًا رقميًا يعرض خدماتها وأسطولها وتغطيتها، ويسهّل طلب عرض السعر.',
    sol:'موقع بالعربية والإنجليزية بهوية صفراء وكحلية: الخدمات، وأنواع الشاحنات، وخريطة تغطية تنطلق من الرياض، وطلب عرض سعر عبر واتساب، مع ملف تعريفي بصيغة PDF.',
-   role:'صممت الهوية البصرية للموقع وبنية صفحاته، وطوّرته باستخدام Claude Code، وأعددت الملف التعريفي المرافق.'},
+   role:'صممت الهوية البصرية للموقع وبنية صفحاته، وطوّرته باستخدام Claude Code، وأعددت الملف التعريفي المرافق.',
+   note:'تصميم مكتمل معروض على رابط معاينة.'},
   en:{t:'Regalex',l:'A website and company profile for a Riyadh freight company.',r:'Site design and development',
    idea:'A freight company needed a digital presence that shows its services, fleet and coverage, and makes asking for a quote easy.',
    sol:'An Arabic and English site in yellow and navy: services, truck types, a coverage map radiating from Riyadh, quote requests over WhatsApp, and a PDF company profile.',
-   role:'I designed the site\'s visual identity and page structure, developed it with Claude Code, and prepared the accompanying company profile.'}},
- {id:'unbox',cat:'web',st:'proto',w:'w6',pos:'100% 0',feat:1,link:'https://alarifijabdullah-byte.github.io/unbox-riyadh-preview/',tools:['HTML · CSS · JavaScript'],
+   role:'I designed the site\'s visual identity and page structure, developed it with Claude Code, and prepared the accompanying company profile.',
+   note:'A completed design, shown on a preview link.'}},
+ {id:'unbox',cat:'web',st:'preview',w:'w6',pos:'100% 0',feat:1,link:'https://alarifijabdullah-byte.github.io/unbox-riyadh-preview/',tools:['HTML · CSS · JavaScript'],
   media:[V('unbox','unbox-0',['جولة في الموقع','A scroll through the site']),M('unbox-0',['الواجهة الرئيسية','The landing screen']),M('unbox-1',['اختيار نوع المساحة','Choosing a space type']),M('unbox-2',['قسم داخل المكان','Inside the space']),M('unbox-3',['قاعات الاجتماعات والفعاليات','Meeting and event rooms']),M('unbox-4',['الخاتمة','The closing screen'])],
   ar:{t:'UNBOX الرياض',l:'نسخة معاينة لموقع مساحات عمل مشتركة ومكاتب خاصة.',r:'تصميم نسخة المعاينة وتطويرها',
    idea:'موقع لمساحة عمل يساعد الزائر على اختيار المساحة المناسبة وحجز زيارة بأقل عدد من الخطوات.',
    sol:'نسخة معاينة بالعربية والإنجليزية بأسلوب هادئ: أنواع المساحات مع صورها، وقسم للاجتماعات والفعاليات، ومعلومات الموقع، وطلب زيارة.',
    role:'صممت الواجهة وتسلسل الأقسام، وطوّرت نسخة المعاينة باستخدام Claude Code.',
-   note:'نسخة معاينة وليست الموقع النهائي.'},
+   note:'معاينة تجريبية، وليست موقعًا منشورًا.'},
   en:{t:'UNBOX Riyadh',l:'A preview build of a site for coworking space and private offices.',r:'Preview design and development',
    idea:'A workspace site that helps a visitor pick the right space and book a visit in as few steps as possible.',
    sol:'A calm Arabic and English preview build: space types with their photos, a section for meetings and events, location details and a visit request.',
    role:'I designed the interface and the flow of sections, and developed the preview build with Claude Code.',
-   note:'This is a preview build, not the final site.'}},
- {id:'letters3d',cat:'three',st:'done',w:'w6',pos:'50% 0',tools:['Three.js','WebGL'],
+   note:'A preview build, not a published site.'}},
+ {id:'letters3d',cat:'three',st:'complete',w:'w6',pos:'50% 0',tools:['Three.js','WebGL'],
   media:[V('vigil3d','vigil3d-0',['الحروف تتحرك مع المؤشر','The letters reacting to the cursor']),M('vigil3d-0',['لقطة من المشهد','A still from the scene'])],
   ar:{t:'حروف VIGIL ثلاثية الأبعاد',l:'حروف مجسّمة بخامات معدنية ومطفية تتحرك مع المؤشر.',r:'الإخراج الفني والبناء',
    idea:'واجهة لموقع الاستوديو تُظهر قدرته على التصميم ثلاثي الأبعاد منذ اللحظة الأولى.',
@@ -388,17 +392,7 @@ const P=[
   en:{t:'VIGIL 3D lettering',l:'Solid letters in metallic and matte materials that move with the cursor.',r:'Art direction and build',
    idea:'A landing screen for the studio site that shows its 3D ability from the first second.',
    sol:'Five solid letters in different materials (chrome, matte and ivory) with shadows and floating elements, reacting to the cursor and running directly in the browser.',
-   role:'I set the shape, materials and colours of the letters, and built the scene with Three.js with help from Claude Code.'}},
- {id:'ielts',cat:'platforms',st:'exp',w:'w6',pos:'100% 0',tools:['HTML · CSS · JavaScript','Claude'],
-  media:[M('ielts-1',['الدروس حسب نوع السؤال','Lessons by question type']),M('ielts-2',['إعداد تمرين جديد','Setting up a new exercise']),M('ielts-3',['أخطاء العرب الشائعة','Common mistakes by Arabic speakers']),M('ielts-4',['المفردات حسب الموضوع','Vocabulary by topic'])],
-  ar:{t:'مدرّب IELTS',l:'منصة مذاكرة بالعربية: دروس وتمارين ومفردات واختبار تجريبي.',r:'الفكرة وتصميم المحتوى والبناء',
-   idea:'احتجت إلى خطة مذاكرة يومية منظمة لاختبار IELTS الأكاديمي، بشرح عربي يركّز على ما يخطئ فيه المتحدثون بالعربية.',
-   sol:'منصة شخصية تضم جلسة يومية بمؤقت، ودروسًا لكل نوع سؤال، ومفردات حسب الموضوع بنظام التكرار المتباعد، وقسمًا للأخطاء الشائعة، واختبارًا تجريبيًا. توليد التمارين وتصحيحها يعملان عند فتح المنصة داخل Claude.',
-   role:'وضعت بنية المنصة وخطة المذاكرة، وبنيتها باستخدام Claude، وأستخدمها شخصيًا.'},
-  en:{t:'IELTS trainer',l:'A study platform in Arabic: lessons, exercises, vocabulary and a mock test.',r:'Concept, content design and build',
-   idea:'I needed a structured daily study plan for IELTS Academic, explained in Arabic and focused on what Arabic speakers get wrong.',
-   sol:'A personal platform with a timed daily session, lessons for every question type, vocabulary by topic with spaced repetition, a section on common mistakes, and a mock test. Generating and marking exercises works when the platform is opened inside Claude.',
-   role:'I set the structure of the platform and the study plan, built it with Claude, and use it myself.'}}
+   role:'I set the shape, materials and colours of the letters, and built the scene with Three.js with help from Claude Code.'}}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 let lang=H.lang==='en'?'en':'ar', filter='all', showAll=false;
