@@ -158,6 +158,12 @@ html.mark-rest .logo i::after{opacity:1;transition:none}
 .rules i{font:500 13px var(--mono);font-style:normal;color:var(--or);padding-top:5px}
 .rules b{display:block;font-weight:600;font-size:19px}.rules span{color:var(--mut);font-size:15.5px}
 @media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.tools{margin-top:clamp(28px,4vw,56px);border-top:1px solid var(--ln);padding-top:6px}
+.tools>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--ln)}
+.tools b{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.tools ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tools li{border:1px solid var(--ln);border-radius:999px;padding:6px 14px;font-size:15px;color:#d8d4c9}
+@media (max-width:600px){.tools>div{grid-template-columns:minmax(0,1fr);gap:10px}}
 
 /* cv: ruled paper */
 .cv{background:linear-gradient(var(--iv),var(--iv2))}
@@ -318,7 +324,7 @@ if(ok)document.documentElement.classList.add('intro-on')})();
 
   <section class="sec light grain skills" id="skills">
     <div class="wrap sk">
-      <div class="rv"><div class="kick">Additional skill</div><h2>Blender and 3D design</h2><p>Alongside my main field I work on 3D content. On this short film my part was managing production and review.</p></div>
+      <div class="rv"><div class="kick">Additional skills</div><h2>AI video, Blender and 3D design</h2><p>Alongside my main field I produce AI video and visual content and work on 3D. On this short film my part was managing production and review.</p></div>
       <a class="skv rv" style="--d:.1s" href="media/riyadh.mp4" target="_blank" rel="noopener"><img src="media/riyadh-poster.webp" width="512" height="910" alt="Frame from the 3D film Riyadh Unfolded" loading="lazy"><span><b>Riyadh Unfolded ↗</b><small>Short 3D film · opens in a new tab</small></span></a>
     </div>
   </section>
@@ -334,6 +340,10 @@ if(ok)document.documentElement.classList.add('intro-on')})();
           <li><i>02</i><div><b>A clear experience</b><span>Interfaces people understand without a manual, in Arabic and English.</span></div></li>
           <li><i>03</i><div><b>Human review</b><span>Whatever automated tools prepare is reviewed before it is approved.</span></div></li>
         </ul>
+      </div>
+      <div class="tools rv">
+        <div><b>Tools</b><ul><li>n8n</li><li>Make.com</li><li>AI agents</li><li>Claude Code</li><li>Codex</li></ul></div>
+        <div><b>Also built</b><ul><li>Tender-tracking apps</li><li>AI video and visual content</li></ul></div>
       </div>
     </div>
   </section>
