@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>عبدالله العريفي · Abdullah Alarifi</title>
+<title>Abdullah Alarifi</title>
 <meta name="claude:search" content="Personal portfolio of Abdullah Alarifi in Arabic and English. A portrait hero with his name circling the figure, three automation and AI projects with status labels and expandable build notes, a short 3D skills section, career and contact. Ink and ivory design with one orange accent.">
-<meta name="description" content="عبدالله العريفي: خبرة إدارية وحلول أتمتة وذكاء اصطناعي. ثلاثة مشاريع بحالتها الفعلية.">
-<meta property="og:title" content="عبدالله العريفي · Abdullah Alarifi">
+<meta name="description" content="Abdullah Alarifi: administrative experience, automation and AI solutions. Three projects with their real status.">
+<meta property="og:title" content="Abdullah Alarifi">
 <meta property="og:description" content="Administrative experience, automation and AI solutions. Three projects with their real status.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alarifijabdullah-byte.github.io/portfolio/">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<script>(function(){var l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('aa-lang')}catch(e){}if(l!=='ar'&&l!=='en')l=/^ar/i.test(navigator.language||'ar')?'ar':'en';var h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr'})()</script>
+
 <style>
 :root{--ink:#0B0B0D;--ink2:#17171b;--ivory:#F2EEE3;--ivory2:#e6e1d3;--stone:#b5b0ab;--or:#FF4A1C;
 --bg:var(--ivory);--fg:#0B0B0D;--mut:#5f5c55;--ln:rgba(11,11,13,.16);--ac:var(--or);--card:var(--ivory2);
@@ -269,7 +269,6 @@ html[lang=en] .orbit span{font-size:calc(var(--r)*.155);letter-spacing:.04em}
 <header class="bar">
   <a class="logo" href="#top" data-t="name"></a>
   <nav aria-label="Sections"><a href="#work" data-t="n1"></a><a href="#skills" class="opt" data-t="n2"></a><a href="#cv" data-t="n3"></a><a href="#contact" data-t="n4"></a></nav>
-  <button class="lang" id="lang" type="button"></button>
 </header>
 
 <main id="top">
@@ -338,7 +337,7 @@ html[lang=en] .orbit span{font-size:calc(var(--r)*.155);letter-spacing:.04em}
   <div class="dwrap" id="dBody"></div>
 </div>
 <div id="toast" role="status"></div>
-<noscript><p style="padding:20px">يتطلب عرض هذه الصفحة تفعيل JavaScript. This page needs JavaScript.</p></noscript>
+<noscript><p style="padding:24px">This page needs JavaScript to display.</p></noscript>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -348,33 +347,33 @@ html[lang=en] .orbit span{font-size:calc(var(--r)*.155);letter-spacing:.04em}
 const $=id=>document.getElementById(id),H=document.documentElement,qa=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const G=!RM&&window.gsap&&window.ScrollTrigger?window.gsap:null;if(G)G.registerPlugin(ScrollTrigger);
-let lang=H.lang==='en'?'en':'ar';
+const lang='en';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const L=o=>o[lang];
 const T={
-name:{ar:'عبدالله العريفي',en:'Abdullah Alarifi'},n1:{ar:'الأفلام',en:'Films'},n2:{ar:'المواقع',en:'Websites'},n3:{ar:'الأتمتة',en:'Automation'},n4:{ar:'تواصل',en:'Contact'},
-where:{ar:'الرياض، المملكة العربية السعودية',en:'Riyadh, Saudi Arabia'},
-k5:{ar:'نبذة',en:'About'},h5:{ar:'الخلفية ومنهجية العمل',en:'Background and approach'},
-a1:{ar:'بدأت في العمليات الإدارية والموارد البشرية، ثم انتقلت إلى مكتب إدارة المشاريع، حيث كان عملي جمع المعلومات المتفرقة وتحويلها إلى تقارير وقرارات واضحة. ومن هناك بدأت أبني ما يحتاجه العمل بنفسي: منصات داخلية، ومواقع، ومحتوى مرئي.',en:'I started in administrative operations and HR, then moved to a project-management office, where my job was to gather scattered information and turn it into clear reports and decisions. That is where I began building what the work needed myself: internal platforms, websites and visual content.'},
-a2:{ar:'أبدأ بفهم المشكلة ومن سيستخدم الحل، ثم أصمّم التجربة وأبنيها. أستعين بأدوات الذكاء الاصطناعي لتسريع البناء، وتبقى القرارات والمراجعة مسؤوليتي.',en:'I start by understanding the problem and who will use the solution, then I design the experience and build it. I use AI tools to speed up the build; the decisions and the review stay with me.'},
-r1:{ar:'المشكلة أولًا',en:'The problem first'},r1b:{ar:'أوثّق سير العمل الفعلي قبل بناء أي شيء.',en:'I document how the work actually runs before building anything.'},
-r2:{ar:'تجربة واضحة',en:'A clear experience'},r2b:{ar:'واجهات يفهمها المستخدم دون شرح، بالعربية والإنجليزية.',en:'Interfaces people understand without a manual, in Arabic and English.'},
-r3:{ar:'مراجعة بشرية',en:'Human review'},r3b:{ar:'كل ما تُعدّه الأدوات الآلية يُراجَع قبل اعتماده.',en:'Whatever automated tools prepare is reviewed before it is approved.'},
-k6:{ar:'الخبرات والتعليم',en:'Experience and education'},h6:{ar:'المسيرة المهنية',en:'Career'},
-y1:{ar:'2026 — الآن',en:'2026 — Present'},x1:{ar:'أخصائي موارد بشرية – التدريب والتطوير',en:'HR Specialist – Training & Development'},x1e:{ar:'الرياض',en:'Riyadh'},x1d:{ar:"التدريب والتطوير ضمن الموارد البشرية.",en:"Training and development within human resources."},
-x2:{ar:'منسق متابعة أول، مكتب إدارة المشاريع والحوكمة',en:'Senior Follow-up Coordinator, PMO and Governance'},x2e:{ar:'شركة مقاولات · الرياض',en:'Contracting company · Riyadh'},x2d:{ar:'تقارير موحّدة لثمانية مشاريع متزامنة وأكثر من ثلاثين موقعًا، والإشراف على أداة لفرز السير الذاتية، وإعداد أول خطة استراتيجية وتشغيلية للإدارة.',en:'Unified reporting for eight concurrent projects and more than thirty sites, oversight of a CV-screening tool, and the department\'s first strategic and operational plan.'},
-x3:{ar:'مساعد عمليات وشؤون إدارية (دوام جزئي)',en:'Operations and Administrative Assistant (part-time)'},x3e:{ar:'الشركة نفسها · الرياض',en:'Same company · Riyadh'},x3d:{ar:'ملفات الموارد البشرية والامتثال عبر قوى ومدد ومقيم والتأمينات الاجتماعية، وتهيئة الموظفين الجدد، والتأمين الطبي، والرصد اليومي للمنافسات في منصة اعتماد.',en:'HR and compliance files on Qiwa, Mudad, Muqeem and GOSI, onboarding, medical insurance, and daily monitoring of tenders on Etimad.'},
-x4:{ar:'متدرب إداري',en:'Administrative Intern'},x4e:{ar:'شركة استثمار · الرياض',en:'Investment company · Riyadh'},x4d:{ar:'التنسيق وإعداد المستندات والتقارير.',en:'Coordination, documentation and reporting.'},
-e1:{ar:'التعليم',en:'Education'},e1d:{ar:'بكالوريوس إدارة الأعمال، مسار الإدارة المالية — جامعة شقراء.',en:'Bachelor of Business Administration, Finance — Shaqra University.'},
-e2:{ar:'دورات',en:'Courses'},e2d:{ar:'مقدمة في وكلاء الذكاء الاصطناعي (Udemy، 2026) · أتمتة العمليات (Make Academy) · التخطيط الاستراتيجي للموارد البشرية (التدريب التقني والمهني).',en:'Intro to AI Agents (Udemy, 2026) · Process Automation (Make Academy) · Strategic HR Planning (TVTC).'},
-k7:{ar:'تواصل',en:'Contact'},h7:{ar:"لنتحدث عن <b>الفرصة القادمة.</b>",en:"Let’s talk about <b>the next opportunity.</b>"},mail:{ar:'راسلني',en:'Email me'},
-foot:{ar:'عبدالله العريفي · الرياض · 2026',en:'Abdullah Alarifi · Riyadh · 2026'},up:{ar:'إلى الأعلى ↑',en:'Back to top ↑'}
+name:{ar:'',en:'Abdullah Alarifi'},n1:{ar:'',en:'Films'},n2:{ar:'',en:'Websites'},n3:{ar:'',en:'Automation'},n4:{ar:'',en:'Contact'},
+where:{ar:'',en:'Riyadh, Saudi Arabia'},
+k5:{ar:'',en:'About'},h5:{ar:'',en:'Background and approach'},
+a1:{ar:'',en:'I started in administrative operations and HR, then moved to a project-management office, where my job was to gather scattered information and turn it into clear reports and decisions. That is where I began building what the work needed myself: internal platforms, websites and visual content.'},
+a2:{ar:'',en:'I start by understanding the problem and who will use the solution, then I design the experience and build it. I use AI tools to speed up the build; the decisions and the review stay with me.'},
+r1:{ar:'',en:'The problem first'},r1b:{ar:'',en:'I document how the work actually runs before building anything.'},
+r2:{ar:'',en:'A clear experience'},r2b:{ar:'',en:'Interfaces people understand without a manual, in Arabic and English.'},
+r3:{ar:'',en:'Human review'},r3b:{ar:'',en:'Whatever automated tools prepare is reviewed before it is approved.'},
+k6:{ar:'',en:'Experience and education'},h6:{ar:'',en:'Career'},
+y1:{ar:'',en:'2026 — Present'},x1:{ar:'',en:'HR Specialist – Training & Development'},x1e:{ar:'',en:'Riyadh'},x1d:{ar:"",en:"Training and development within human resources."},
+x2:{ar:'',en:'Senior Follow-up Coordinator, PMO and Governance'},x2e:{ar:'',en:'Contracting company · Riyadh'},x2d:{ar:'',en:'Unified reporting for eight concurrent projects and more than thirty sites, oversight of a CV-screening tool, and the department\'s first strategic and operational plan.'},
+x3:{ar:'',en:'Operations and Administrative Assistant (part-time)'},x3e:{ar:'',en:'Same company · Riyadh'},x3d:{ar:'',en:'HR and compliance files on Qiwa, Mudad, Muqeem and GOSI, onboarding, medical insurance, and daily monitoring of tenders on Etimad.'},
+x4:{ar:'',en:'Administrative Intern'},x4e:{ar:'',en:'Investment company · Riyadh'},x4d:{ar:'',en:'Coordination, documentation and reporting.'},
+e1:{ar:'',en:'Education'},e1d:{ar:'',en:'Bachelor of Business Administration, Finance — Shaqra University.'},
+e2:{ar:'',en:'Courses'},e2d:{ar:'',en:'Intro to AI Agents (Udemy, 2026) · Process Automation (Make Academy) · Strategic HR Planning (TVTC).'},
+k7:{ar:'',en:'Contact'},h7:{ar:"",en:"Let’s talk about <b>the next opportunity.</b>"},mail:{ar:'',en:'Email me'},
+foot:{ar:'',en:'Abdullah Alarifi · Riyadh · 2026'},up:{ar:'',en:'Back to top ↑'}
 };
 const UI={ar:{view:'عرض',play:'شاهد',read:'اقرأ القصة ←',copy:'نسخ الرابط',close:'إغلاق ✕',copied:'تم نسخ الرابط',copyFail:'انسخ الرابط من شريط العنوان',next:'المشروع التالي',visit:'فتح الموقع ↗',problem:'المشكلة',solution:'الحل',how:'كيف يعمل',role:'دوري',result:'النتيجة',status:'الحالة',idea:'الفكرة',before:'قبل',after:'بعد',human:'مراجعة بشرية',walk:'جولة مسجّلة في الموقع، بلا صوت.',sound:'الصوت يعمل من شريط التحكم.',lang:'EN',langLabel:'Switch to English',words:['منصات وأتمتة','مواقع','ثلاثي الأبعاد','تصميم']},
 en:{view:'View',play:'Watch',read:'Read the story →',copy:'Copy link',close:'Close ✕',copied:'Link copied',copyFail:'Copy the link from the address bar',next:'Next project',visit:'Open the site ↗',problem:'The problem',solution:'The solution',how:'How it works',role:'My role',result:'The result',status:'Status',idea:'The idea',before:'Before',after:'After',human:'Human review',walk:'A recorded walkthrough of the site, no sound.',sound:'Sound is available from the player controls.',lang:'عربي',langLabel:'التبديل إلى العربية',words:['Platforms & automation','Websites','3D','Design']}};
 const U=()=>UI[lang];
-const CAT={three:{ar:'التصميم ثلاثي الأبعاد',en:'3D design'},web:{ar:'تصميم وتطوير المواقع',en:'Web design & development'},auto:{ar:'المنصات والأتمتة',en:'Platforms & automation'},design:{ar:'التصاميم',en:'Design'}};
-const ST={used:{ar:'استخدام فعلي',en:'Used in practice'},built:{ar:'بناء مكتمل · بيانات تجريبية',en:'Completed build · demo data'},proto:{ar:'نموذج أولي',en:'Prototype'}};
+const CAT={three:{ar:'',en:'3D design'},web:{ar:'',en:'Web design & development'},auto:{ar:'',en:'Platforms & automation'},design:{ar:'',en:'Design'}};
+const ST={used:{ar:'',en:'Used in practice'},built:{ar:'',en:'Completed build · demo data'},proto:{ar:'',en:'Prototype'}};
 const S=(n,a,e)=>({src:`media/${n}.webp`,ar:a,en:e});
 
 const P=[
@@ -387,24 +386,24 @@ const poster=p=>`media/${p.poster||p.v+'-poster'}.webp`;
 
 
 Object.assign(T,{
-n1:{ar:'الأعمال',en:'Work'},n2:{ar:'المهارات',en:'Skills'},n3:{ar:'السيرة',en:'CV'},
-role:{ar:'أربط الخبرة الإدارية بحلول الأتمتة والذكاء الاصطناعي لتبسيط العمل اليومي.',en:'I connect administrative experience with automation and AI solutions that simplify everyday work.'},
-hlw:{ar:'الأعمال ↓',en:'Work ↓'},hlc:{ar:'السيرة الذاتية',en:'CV'},
-kw:{ar:'أعمال مختارة',en:'Selected work'},hw:{ar:'مشكلات عمل، وحلولها',en:'Work problems, solved'},
-ks:{ar:"مهارة إضافية",en:"Additional skill"},hs:{ar:"Blender والتصميم ثلاثي الأبعاد",en:"Blender and 3D design"},
-ps:{ar:"أعمل على محتوى ثلاثي الأبعاد، وBlender من الأدوات التي أستخدمها.",en:"I work on 3D content; Blender is one of the tools I use."},
-chip3d:{ar:'التصميم ثلاثي الأبعاد',en:'3D design'},
-skcap:{ar:"«الرياض تتكشّف»: فيلم ثلاثي الأبعاد قصير. دوري فيه إدارة الإنتاج والمراجعة.",en:"“Riyadh Unfolded”: a short 3D film. My part was managing production and review."},
-k5:{ar:'نبذة',en:'About'},h5:{ar:'الخلفية ومنهجية العمل',en:'Background and approach'},
-a1:{ar:'بدأت في العمليات الإدارية والموارد البشرية، ثم انتقلت إلى مكتب إدارة المشاريع، حيث كان عملي جمع المعلومات المتفرقة وتحويلها إلى تقارير وقرارات واضحة. ومن هناك بدأت أبني ما يحتاجه العمل: أدوات أتمتة، وتقارير تفاعلية، ومنصات داخلية.',en:'I started in administrative operations and HR, then moved to a project-management office, where my job was to gather scattered information and turn it into clear reports and decisions. That is where I began building what the work needed: automation tools, interactive reports and internal platforms.'},
-k6:{ar:'الخبرات والتعليم',en:'Experience and education'},h6:{ar:'السيرة الذاتية',en:'CV'},cvcta:{ar:'تواصل معي ←',en:'Get in touch →'},
-e1d:{ar:'بكالوريوس إدارة الأعمال، مسار الإدارة المالية — جامعة شقراء، 2024.',en:'Bachelor of Business Administration, Finance — Shaqra University, 2024.'}
+n1:{ar:'',en:'Work'},n2:{ar:'',en:'Skills'},n3:{ar:'',en:'CV'},
+role:{ar:'',en:'I connect administrative experience with automation and AI solutions that simplify everyday work.'},
+hlw:{ar:'',en:'Work ↓'},hlc:{ar:'',en:'CV'},
+kw:{ar:'',en:'Selected work'},hw:{ar:'',en:'Work problems, solved'},
+ks:{ar:"",en:"Additional skill"},hs:{ar:"",en:"Blender and 3D design"},
+ps:{ar:"",en:"I work on 3D content; Blender is one of the tools I use."},
+chip3d:{ar:'',en:'3D design'},
+skcap:{ar:"",en:"“Riyadh Unfolded”: a short 3D film. My part was managing production and review."},
+k5:{ar:'',en:'About'},h5:{ar:'',en:'Background and approach'},
+a1:{ar:'',en:'I started in administrative operations and HR, then moved to a project-management office, where my job was to gather scattered information and turn it into clear reports and decisions. That is where I began building what the work needed: automation tools, interactive reports and internal platforms.'},
+k6:{ar:'',en:'Experience and education'},h6:{ar:'',en:'CV'},cvcta:{ar:'',en:'Get in touch →'},
+e1d:{ar:'',en:'Bachelor of Business Administration, Finance — Shaqra University, 2024.'}
 });
 Object.assign(UI.ar,{more:'تفاصيل البناء وطريقة العمل',how:'كيف يعمل',tech:'البناء والأدوات',demo:'فتح النموذج التجريبي ↗',viewp:'عرض المشروع',tools:'الأدوات',verr:'تعذّر تحميل المقطع.',open:'فتح الملف مباشرة ↗'});
 Object.assign(UI.en,{more:'Build notes and how it works',how:'How it works',tech:'Build and tools',demo:'Open the demo sample ↗',viewp:'View project',tools:'Tools',verr:'The clip could not be loaded.',open:'Open the file directly ↗'});
-const KEEP={'cv-screening':{cls:'a',cover:'cv-0',demo:'media/cv-demo.html',shots:[S('cv-0','نموذج نتيجة الفرز: المؤشرات والتصنيف، ببيانات تجريبية','Screening result sample: indicators and tiers, demo data'),S('cv-1','بطاقة المرشح: التقييم ومصدر النص وسبب القرار','Candidate card: score, text source and reason')],cat:{ar:'الأتمتة',en:'Automation'},ben:{ar:'تحوّل مجلد السير الذاتية إلى قائمة مختصرة جاهزة للمراجعة.',en:'Turns a folder of CVs into a shortlist ready for review.'}},
- 'sales-platform':{cls:'b',cover:'sales-dashboard',shots:[S('sales-dashboard','لوحة المبيعات في وضع العرض، ببيانات متخيلة','Sales dashboard in demo mode, fictional data'),S('sales-scraper','استخراج الشركات من المصادر','Extracting companies from sources'),S('sales-agent','تحليل الاحتياج وصياغة الرسائل','Need analysis and message drafting'),S('sales-crm','خط المبيعات','Sales pipeline'),S('sales-inbox','محاكي الردود','Reply simulator')],cat:{ar:'حلول الذكاء الاصطناعي',en:'AI solutions'},ben:{ar:'تجمع البحث عن العملاء وصياغة الرسائل والمتابعة في شاشة واحدة.',en:'Brings prospect search, message drafting and follow-up onto one screen.'}},
- 'pmo-reports':{cls:'c',cover:'pmo-0',demo:'media/pmo-demo.html',shots:[S('pmo-0','نموذج التقرير: المؤشرات وسجل العوائق، ببيانات تجريبية','Report sample: indicators and issue log, demo data'),S('pmo-1','بطاقات المشاريع: الإنجاز والحالة والعائق','Project cards: progress, status and blocker'),S('pmo-2','لوحة العمالة حسب المشروع','Workforce by project')],cat:{ar:'الأنظمة ولوحات المتابعة',en:'Systems and dashboards'},ben:{ar:'تعرض ثمانية مشاريع وأكثر من ثلاثين موقعًا في صفحة واحدة.',en:'Shows eight projects and more than thirty sites on a single page.'}}};
+const KEEP={'cv-screening':{cls:'a',cover:'cv-0',demo:'media/cv-demo.html',shots:[S('cv-0','نموذج نتيجة الفرز: المؤشرات والتصنيف، ببيانات تجريبية','Screening result sample: indicators and tiers, demo data'),S('cv-1','بطاقة المرشح: التقييم ومصدر النص وسبب القرار','Candidate card: score, text source and reason')],cat:{ar:'',en:'Automation'},ben:{ar:'',en:'Turns a folder of CVs into a shortlist ready for review.'}},
+ 'sales-platform':{cls:'b',cover:'sales-dashboard',shots:[S('sales-dashboard','لوحة المبيعات في وضع العرض، ببيانات متخيلة','Sales dashboard in demo mode, fictional data'),S('sales-scraper','استخراج الشركات من المصادر','Extracting companies from sources'),S('sales-agent','تحليل الاحتياج وصياغة الرسائل','Need analysis and message drafting'),S('sales-crm','خط المبيعات','Sales pipeline'),S('sales-inbox','محاكي الردود','Reply simulator')],cat:{ar:'',en:'AI solutions'},ben:{ar:'',en:'Brings prospect search, message drafting and follow-up onto one screen.'}},
+ 'pmo-reports':{cls:'c',cover:'pmo-0',demo:'media/pmo-demo.html',shots:[S('pmo-0','نموذج التقرير: المؤشرات وسجل العوائق، ببيانات تجريبية','Report sample: indicators and issue log, demo data'),S('pmo-1','بطاقات المشاريع: الإنجاز والحالة والعائق','Project cards: progress, status and blocker'),S('pmo-2','لوحة العمالة حسب المشروع','Workforce by project')],cat:{ar:'',en:'Systems and dashboards'},ben:{ar:'',en:'Shows eight projects and more than thirty sites on a single page.'}}};
 const W=Object.keys(KEEP).map(id=>Object.assign(byId[id],KEEP[id]));
 
 let orbDir=1,orbA=-22,orbR=200;
@@ -413,9 +412,9 @@ function orbDraw(){[['of',0],['ob',1]].forEach(([id,back])=>{const k=$(id).child
 addEventListener('resize',()=>{orbSize();orbDraw()});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const sp=.03;let t0=0;const step=t=>{if(t0)orbA=(orbA+Math.min(t-t0,60)*sp)%360;t0=t;orbDraw();requestAnimationFrame(step)};requestAnimationFrame(step)}
 function render(){
-  H.lang=lang;H.dir=lang==='ar'?'rtl':'ltr';document.title=lang==='ar'?'عبدالله العريفي · Abdullah Alarifi':'Abdullah Alarifi · عبدالله العريفي';
+  H.lang=lang;H.dir=lang==='ar'?'rtl':'ltr';document.title='Abdullah Alarifi';
   qa('[data-t]').forEach(e=>e.innerHTML=L(T[e.dataset.t]));
-  $('lang').textContent=U().lang;$('lang').setAttribute('aria-label',U().langLabel);$('dCopy').textContent=U().copy;$('dX').textContent=U().close;
+  $('dCopy').textContent=U().copy;$('dX').textContent=U().close;
   $('pic').alt=L(T.name);$('h1').setAttribute('aria-label',L(T.name));
   $('mq').textContent=L(T.name);
   {const ws=(lang==='ar'?['عبدالله','العريفي']:['ABDULLAH','ALARIFI']);orbDir=lang==='ar'?1:-1;const mk=()=>Array.from({length:8},(_,i)=>`<span>${ws[i%2]}</span>`).join('');$('ob').innerHTML=mk();$('of').innerHTML=mk();orbSize();orbDraw()}
@@ -457,8 +456,8 @@ if(G&&FINE){
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='SOURCE'&&t.tagName!=='VIDEO')return;const st=t.closest('[data-player]');if(!st||st.nextElementSibling?.classList.contains('verr'))return;const v=st.querySelector('video'),m=document.createElement('p');m.className='verr';m.innerHTML=`${U().verr} <a href="${v.currentSrc||v.querySelector('source').src}" target="_blank" rel="noopener">${U().open}</a>`;st.after(m)},true);
 
 let cur=null,lastFocus=null;
-const EX={"cv-screening": {"how": [{"ar": "استخراج النص من ملفات PDF، وقراءة ضوئية (OCR) للملفات الممسوحة بالعربية والإنجليزية.", "en": "Text is extracted from PDFs; scanned files are read by OCR in Arabic and English."}, {"ar": "حذف المكرر بمطابقة رقم الجوال، واستبعاد الملفات التالفة أو الفارغة.", "en": "Duplicates are removed by phone number; corrupt or empty files are excluded."}, {"ar": "تقييم مقابل معايير موزونة، وتصنيف: مطابق، مراجعة، مستبعد، مع سبب مكتوب.", "en": "Weighted-criteria scoring, then a tier: match, review or excluded, each with a written reason."}, {"ar": "النتيجة صفحة واحدة يراجعها مسؤول التوظيف.", "en": "The result is one page the recruiter reviews."}], "build": [{"ar": "Python", "en": "Python"}, {"ar": "pdftotext و pdfplumber · Tesseract OCR", "en": "pdftotext and pdfplumber · Tesseract OCR"}, {"ar": "مخرجات HTML ثابتة تفتح على الجوال", "en": "Static HTML output that opens on a phone"}, {"ar": "نُفذت باستخدام Claude", "en": "Carried out with Claude"}]}, "sales-platform": {"how": [{"ar": "وضع العرض هو الافتراضي: الاستخراج والإرسال فيه محاكاة.", "en": "Demo mode is the default: extraction and sending are simulated."}, {"ar": "الوضع المباشر يعتمد على مفاتيح المزودين، والمصدر الذي لا مفتاح له يعيد قائمة فارغة.", "en": "Live mode depends on provider keys; a source with no key returns an empty list."}, {"ar": "رسائل الحملة تدخل قائمة انتظار بحدود يومية قبل الإرسال.", "en": "Campaign messages go into a queue with daily limits before sending."}, {"ar": "التكاملات والطيار الآلي موجودة في الشيفرة، ولم أوثّق تشغيلًا حقيقيًا لها.", "en": "The integrations and the autopilot exist in the code; I have no documented live run of them."}], "build": [{"ar": "Next.js · Prisma · SQLite", "en": "Next.js · Prisma · SQLite"}, {"ar": "Claude API أو OpenAI، مع مولّد محلي احتياطي", "en": "Claude API or OpenAI, with a local fallback generator"}, {"ar": "موصلات لمصادر الشركات وواتساب والبريد", "en": "Connectors for company sources, WhatsApp and e-mail"}, {"ar": "بُنيت باستخدام Claude Code", "en": "Built with Claude Code"}]}, "pmo-reports": {"how": [{"ar": "يُعدّ التقرير أسبوعيًا من تقارير مهندسي المواقع؛ لا مزامنة آلية.", "en": "The report is prepared weekly from site engineers’ reports; there is no automatic sync."}, {"ar": "تعارض الأرقام بين التقارير يُسجَّل في سجل العوائق.", "en": "Conflicting figures between reports are recorded in the issue log."}, {"ar": "المشاريع التي لم يصل تقريرها تُميَّز بوضوح.", "en": "Projects whose report did not arrive are clearly flagged."}], "build": [{"ar": "ملف HTML/CSS واحد بلا JavaScript", "en": "A single HTML/CSS file with no JavaScript"}, {"ar": "واجهة عربية RTL تفتح على الجوال", "en": "Arabic RTL layout that opens on a phone"}, {"ar": "تنسيق خاص للطباعة و PDF", "en": "A dedicated layout for print and PDF"}, {"ar": "أُعدّت باستخدام Claude", "en": "Prepared with Claude"}]}};
-const OV={"cv-screening": {"ar": {"t": "فرز السير الذاتية", "prob": "مئات السير الذاتية تصل بصيغ مختلفة، وبعضها صور ممسوحة، وقراءتها يدويًا تستهلك وقت مسؤول التوظيف.", "sol": "أداة تجمع السير من نموذج التقديم، وتقرؤها بالعربية والإنجليزية بما فيها الممسوحة ضوئيًا، ثم تقيّمها مقابل معايير الإعلان وترتّب المرشحين للمراجعة.", "role": "أشرفت على بناء الأداة.", "result": "استُخدمت لفرز مئات الطلبات في خمس وظائف. المخرجات قائمة مساعدة للمراجعة، والقرار النهائي بشري.", "stn": "المعروض نموذج بتصميم المخرجات وبيانات مصطنعة بالكامل. لا تُعرض أي بيانات متقدمين."}, "en": {"t": "CV screening", "prob": "Hundreds of CVs arrive in different formats, some as scanned images, and reading them by hand takes the recruiter’s time.", "sol": "A tool that collects CVs from the application form, reads them in Arabic and English including scans, then scores them against the advert criteria and ranks candidates for review.", "role": "I oversaw the build of the tool.", "result": "Used to screen hundreds of applications across five roles. The output is an aid for review; the final decision is human.", "stn": "What is shown is a sample in the output design with fully synthetic data. No applicant data is shown."}, "ben": {"ar": "ترتّب السير الذاتية في قائمة جاهزة للمراجعة البشرية.", "en": "Ranks CVs into a list ready for human review."}}, "sales-platform": {"ar": {"prob": "البحث عن العملاء وصياغة الرسائل والمتابعة يتوزع بين أدوات وجداول منفصلة.", "sol": "منصة B2B بالعربية تجمع استخراج الشركات، وتحليل احتياجها، وصياغة رسائل واتساب والبريد ونص الاتصال، وخط المبيعات، وصندوق الردود.", "role": "بنيتها مشروعًا شخصيًا باستخدام Claude Code.", "result": "بناء مكتمل يعمل في وضع العرض ببيانات محاكاة. لا أعرض نتائج تشغيل أو أرقام مبيعات.", "stn": "مشروع شخصي. الصور من وضع العرض، والشركات الظاهرة فيها متخيلة."}, "en": {"prob": "Finding prospects, drafting messages and following up were spread across separate tools and sheets.", "sol": "An Arabic B2B platform that brings together company extraction, need analysis, drafting of WhatsApp, e-mail and call scripts, a sales pipeline and a reply inbox.", "role": "I built it as a personal project with Claude Code.", "result": "A completed build that runs in demo mode on simulated data. I show no operating results or sales figures.", "stn": "A personal project. The screens are from demo mode; the companies in them are fictional."}, "ben": {"ar": "تجمع البحث عن العملاء وصياغة الرسائل والمتابعة في شاشة واحدة.", "en": "Brings prospecting, message drafting and follow-up into one screen."}}, "pmo-reports": {"ar": {"prob": "تقارير المواقع تصل أسبوعيًا بصيغ مختلفة، والإدارة تحتاج صورة واحدة عن كل المشاريع.", "sol": "نظام تقارير HTML تفاعلية بدل الملفات الثابتة: سجل عوائق مرتب بالخطورة، بطاقة لكل مشروع، ولوحة للعمالة.", "role": "طوّرت نظام التقارير وأعددت التقرير الأسبوعي.", "result": "وحّد المتابعة الأسبوعية لثمانية مشاريع متزامنة وأكثر من ثلاثين موقعًا.", "stn": "المعروض نموذج بالتصميم نفسه وبيانات مصطنعة بالكامل، لأن بيانات التقارير الأصلية داخلية."}, "en": {"prob": "Site reports arrived weekly in different formats, and management needed one picture of all projects.", "sol": "An interactive HTML reporting system in place of static files: an issue log ordered by severity, a card per project and a workforce board.", "role": "I developed the reporting system and prepared the weekly report.", "result": "It unified weekly follow-up for eight concurrent projects and more than thirty sites.", "stn": "What is shown is a sample in the same design with fully synthetic data, because the original report data is internal."}, "ben": {"ar": "تقرير أسبوعي واحد يجمع حالة المشاريع ويبرز ما يحتاج قرارًا.", "en": "One weekly report that gathers project status and highlights what needs a decision."}}};
+const EX={"cv-screening": {"how": [{"ar": "", "en": "Text is extracted from PDFs; scanned files are read by OCR in Arabic and English."}, {"ar": "", "en": "Duplicates are removed by phone number; corrupt or empty files are excluded."}, {"ar": "", "en": "Weighted-criteria scoring, then a tier: match, review or excluded, each with a written reason."}, {"ar": "", "en": "The result is one page the recruiter reviews."}], "build": [{"ar": "", "en": "Python"}, {"ar": "", "en": "pdftotext and pdfplumber · Tesseract OCR"}, {"ar": "", "en": "Static HTML output that opens on a phone"}, {"ar": "", "en": "Carried out with Claude"}]}, "sales-platform": {"how": [{"ar": "", "en": "Demo mode is the default: extraction and sending are simulated."}, {"ar": "", "en": "Live mode depends on provider keys; a source with no key returns an empty list."}, {"ar": "", "en": "Campaign messages go into a queue with daily limits before sending."}, {"ar": "", "en": "The integrations and the autopilot exist in the code; I have no documented live run of them."}], "build": [{"ar": "", "en": "Next.js · Prisma · SQLite"}, {"ar": "", "en": "Claude API or OpenAI, with a local fallback generator"}, {"ar": "", "en": "Connectors for company sources, WhatsApp and e-mail"}, {"ar": "", "en": "Built with Claude Code"}]}, "pmo-reports": {"how": [{"ar": "", "en": "The report is prepared weekly from site engineers’ reports; there is no automatic sync."}, {"ar": "", "en": "Conflicting figures between reports are recorded in the issue log."}, {"ar": "", "en": "Projects whose report did not arrive are clearly flagged."}], "build": [{"ar": "", "en": "A single HTML/CSS file with no JavaScript"}, {"ar": "", "en": "Arabic RTL layout that opens on a phone"}, {"ar": "", "en": "A dedicated layout for print and PDF"}, {"ar": "", "en": "Prepared with Claude"}]}};
+const OV={"cv-screening": {"ar": {}, "en": {"t": "CV screening", "prob": "Hundreds of CVs arrive in different formats, some as scanned images, and reading them by hand takes the recruiter’s time.", "sol": "A tool that collects CVs from the application form, reads them in Arabic and English including scans, then scores them against the advert criteria and ranks candidates for review.", "role": "I oversaw the build of the tool.", "result": "Used to screen hundreds of applications across five roles. The output is an aid for review; the final decision is human.", "stn": "What is shown is a sample in the output design with fully synthetic data. No applicant data is shown."}, "ben": {"ar": "", "en": "Ranks CVs into a list ready for human review."}}, "sales-platform": {"ar": {}, "en": {"prob": "Finding prospects, drafting messages and following up were spread across separate tools and sheets.", "sol": "An Arabic B2B platform that brings together company extraction, need analysis, drafting of WhatsApp, e-mail and call scripts, a sales pipeline and a reply inbox.", "role": "I built it as a personal project with Claude Code.", "result": "A completed build that runs in demo mode on simulated data. I show no operating results or sales figures.", "stn": "A personal project. The screens are from demo mode; the companies in them are fictional."}, "ben": {"ar": "", "en": "Brings prospecting, message drafting and follow-up into one screen."}}, "pmo-reports": {"ar": {}, "en": {"prob": "Site reports arrived weekly in different formats, and management needed one picture of all projects.", "sol": "An interactive HTML reporting system in place of static files: an issue log ordered by severity, a card per project and a workforce board.", "role": "I developed the reporting system and prepared the weekly report.", "result": "It unified weekly follow-up for eight concurrent projects and more than thirty sites.", "stn": "What is shown is a sample in the same design with fully synthetic data, because the original report data is internal."}, "ben": {"ar": "", "en": "One weekly report that gathers project status and highlights what needs a decision."}}};
 W.forEach(p=>{const o=OV[p.id];if(!o)return;Object.assign(p.ar,o.ar);Object.assign(p.en,o.en);p.ben=o.ben});
 function body(p){
   const x=L(p),u=U();
@@ -504,7 +503,6 @@ let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');
 $('dCopy').onclick=()=>{try{navigator.clipboard.writeText(location.href).then(()=>toast(U().copied),()=>toast(U().copyFail))}catch(e){toast(U().copyFail)}};
 function route(){const h=location.hash;if(h.startsWith('#p-')&&KEEP[h.slice(3)]){if(!cur||cur.id!==h.slice(3))openP(h.slice(3),null,false)}else if(D.classList.contains('open'))closeP()}
 addEventListener('hashchange',route);addEventListener('popstate',route);
-$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('aa-lang',lang)}catch(e){}render();if(cur){$('dCat').textContent=L(cur.cat);$('dBody').innerHTML=body(cur)}};
 
 const bar=document.querySelector('.bar');const tone=()=>{const y=32;bar.classList.toggle('sc',scrollY>40);bar.classList.toggle('inv',qa('.dark').some(d=>{const r=d.getBoundingClientRect();return r.top<=y&&r.bottom>y}))};addEventListener('scroll',tone,{passive:true});
 render();route();tone();
