@@ -364,8 +364,8 @@ const W=[
   sol:'An interactive HTML report in place of static files: an issue log ordered by severity, a card per project and a workforce board.',
   how:['The report is prepared weekly from site engineers’ reports; there is no automatic sync.','Conflicting figures between reports are recorded in the issue log.','Projects whose report did not arrive are clearly flagged.'],
   build:['A single HTML/CSS file with no JavaScript','Arabic RTL layout that opens on a phone','A dedicated layout for print and PDF','Prepared with Claude'],
-  shots:[S('pmo-0','Report sample: indicators and issue log'),S('pmo-1','Project cards: progress, status and blocker'),S('pmo-2','Workforce by project')],
-  note:'The film and the screens are a sample in the same design with fully synthetic data, because the original report data is internal. The original report is in Arabic.'},
+  shots:[S('pmo-s1','Compiling: site reports received this week, entered by hand',1920,1080),S('pmo-s2','Exceptions: a conflicting figure logged, missing reports flagged',1920,1080),S('pmo-s3','One page: eight projects and what needs a decision',1920,1080)],
+  note:'The film and the screens are an English illustration with fully synthetic data, because the original report data is internal. The original report is in Arabic.'},
  {id:'sales-platform',st:'built',w:1,cat:'Personal project',t:'AI sales platform',film:'sales-film',len:'0:22',
   ben:'Prospect search, message drafting and follow-up in one connected workflow.',
   prob:'Finding prospects, drafting messages and following up were spread across separate tools and sheets.',
@@ -374,8 +374,8 @@ const W=[
   sol:'An Arabic B2B platform that brings together company extraction, need analysis, drafting of WhatsApp, e-mail and call scripts, a sales pipeline and a reply inbox.',
   how:['Demo mode is the default: extraction and sending are simulated.','Live mode depends on provider keys; a source with no key returns an empty list.','Campaign messages go into a queue with daily limits before sending.','The integrations and the autopilot exist in the code; I have no documented live run of them.'],
   build:['Next.js · Prisma · SQLite','Claude API or OpenAI, with a local fallback generator','Connectors for company sources, WhatsApp and e-mail','Built with Claude Code'],
-  shots:[S('sales-dashboard','Dashboard in demo mode, fictional data'),S('sales-agent','Need analysis and message drafting'),S('sales-crm','Sales pipeline')],
-  note:'A personal project. The film shows a simulated workflow in English; the screens are from demo mode of the Arabic interface. The companies are fictional and no real messages are sent.'}
+  shots:[S('sales-s1','Need analysis: public signals and a fit score',1920,1080),S('sales-s2','Draft: a tailored message that waits for approval',1920,1080),S('sales-s3','Pipeline: a simulated reply moves the company forward',1920,1080)],
+  note:'A personal project. The film and the screens show a simulated workflow in English; the platform interface itself is in Arabic. The companies are fictional and no real messages are sent.'}
 ];
 const byId=Object.fromEntries(W.map(p=>[p.id,p]));
 
