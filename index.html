@@ -450,7 +450,7 @@ const D=$('detail');let cur=null,lastFocus=null;
 function body(p){
   const n=W[(W.indexOf(p)+1)%W.length];
   return `<div class="dhead"><div><div class="kick">${p.cat}</div><h2 class="dtitle" id="dT">${esc(p.t)}</h2><p class="dline">${esc(p.ben)}</p></div><span class="st ${p.st}">${ST[p.st]}</span></div>
-  <div class="stage" data-player><video controls playsinline preload="metadata" poster="media/${p.film}-poster.webp" width="1920" height="1080"><source src="media/${p.film}.mp4" type="video/mp4"></video></div>
+  <div class="stage" data-player><video controls muted playsinline preload="auto" poster="media/${p.film}-poster.webp" width="1920" height="1080"><source src="media/${p.film}.mp4" type="video/mp4"></video></div>
   <p class="vnote">Film · ${p.len} · no sound · synthetic data</p>
   <div class="dgrid"><div><h4>The problem</h4><p>${esc(p.prob)}</p></div><div><h4>My role</h4><p>${esc(p.role)}</p></div><div><h4>The result</h4><p>${esc(p.result)}</p></div></div>
   <h3 class="dsub">Screens · select to enlarge</h3>
@@ -468,6 +468,8 @@ function openP(id,push){
   if(push&&location.hash!=='#p-'+id){try{history.pushState(null,'','#p-'+id)}catch(e){location.hash='p-'+id}}
   cur=p;$('dCat').textContent=p.cat+' · '+ST[p.st];$('dBody').innerHTML=body(p);
   D.classList.remove('open');void D.offsetWidth;D.classList.add('open');D.scrollTop=0;document.body.style.overflow='hidden';D.focus({preventScroll:true});
+  /* the film starts by itself once the panel has settled; it has no sound */
+  if(!RM){const v=D.querySelector('.stage video');setTimeout(()=>{if(cur===p&&v.isConnected){v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{})}},380)}
 }
 function closeP(){
   if(!D.classList.contains('open'))return;
