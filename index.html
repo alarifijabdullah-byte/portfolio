@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <link rel="preload" as="image" href="media/portrait-cut.webp" type="image/webp">
+<link rel="preload" as="image" href="media/mark.svg" type="image/svg+xml">
 <style>
 :root{--ink:#0B0B0D;--ink2:#131316;--ink3:#1b1b20;--iv:#F2EEE3;--iv2:#e7e2d4;--or:#FF4A1C;
 --mut:#a09d94;--ln:rgba(242,238,227,.13);--ok:#55c890;--warn:#e9b44c;
@@ -57,7 +58,11 @@ h1,h2,h3,h4,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;text-wrap
 .bar{position:fixed;inset:0 0 auto 0;z-index:40;height:60px;display:flex;align-items:center;gap:8px;padding-inline:var(--pad);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .bar.sc{background:rgba(11,11,13,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--ln)}
 .logo{font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
-.logo i{width:9px;height:9px;border-radius:50%;background:var(--or)}
+.logo i{position:relative;width:18px;height:18px;margin-inline:-4.5px;flex:none}
+.logo i::before{content:"";position:absolute;inset:4.5px;border-radius:50%;background:var(--or);transition:opacity .2s}
+.logo i::after{content:"";position:absolute;inset:0;background:url(media/mark.svg) center/contain no-repeat;opacity:0;transition:opacity .2s}
+html.mark-rest .logo i::before{opacity:0;transition:none}
+html.mark-rest .logo i::after{opacity:1;transition:none}
 .bar nav{display:flex;margin-inline-start:auto}
 .bar nav a{font-size:15px;font-weight:500;text-decoration:none;padding:10px 12px;color:#cfcbc0;transition:color .2s}
 .bar nav a:hover{color:var(--or)}
@@ -233,9 +238,51 @@ h1,h2,h3,h4,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;text-wrap
 #lbX{position:absolute;top:12px;inset-inline-end:14px;border:1px solid var(--ln);border-radius:999px;padding:9px 17px;font-size:14.5px;font-weight:500;background:var(--ink)}
 #toast{position:fixed;inset-block-end:20px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--iv);color:var(--ink);font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:200}
 #toast.on{opacity:1}
+
+/* ---------- Intro (once per session; only shown when the head script opts in) ---------- */
+#intro{display:none}
+html.intro-on #intro{display:block;position:fixed;inset:0;z-index:250;overflow:hidden;cursor:default;animation:introSafe .01s 4.5s forwards}
+@keyframes introSafe{to{visibility:hidden;pointer-events:none}}
+#intro .ibg{position:absolute;inset:0;background:radial-gradient(520px 380px at 50% 44%,rgba(255,74,28,.09),transparent 70%),#0B0B0D}
+#intro .irow{position:absolute;left:50%;top:calc(50% - 56px);width:min(560px,82vw);transform:translate(-50%,-50%)}
+#intro .irow2{display:flex;align-items:center;gap:clamp(8px,1.6vw,16px)}
+#intro .irow2 span{font:500 clamp(11px,1.5vw,13px)/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.22em;color:#F2EEE3;opacity:0;white-space:nowrap}
+#intro .irow2 i{flex:1;height:1.5px;background:#FF4A1C;transform:scaleX(0);transform-origin:left center}
+#imark{position:absolute;left:50%;top:calc(50% - 56px);width:clamp(64px,10vw,92px);height:clamp(64px,10vw,92px);margin:calc(clamp(64px,10vw,92px)/-2) 0 0 calc(clamp(64px,10vw,92px)/-2);opacity:0;will-change:transform}
+html.no-mark #imark{display:none}
+#intro .itext{position:absolute;left:0;right:0;top:calc(50% + 8px);text-align:center;padding-inline:16px}
+#intro .iname{overflow:hidden;font-weight:600;font-size:clamp(24px,7vw,56px);line-height:1.12;letter-spacing:.01em;color:#F2EEE3;white-space:nowrap}
+#intro .iname span{display:block;transform:translateY(112%)}
+#intro .isub{margin-top:clamp(10px,1.4vw,16px);font:500 clamp(10.5px,1.3vw,13px)/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.22em;color:#FF4A1C;opacity:0}
+#iskip{position:absolute;top:10px;right:var(--pad);min-height:40px;padding:0 16px;border:1px solid rgba(242,238,227,.28);border-radius:999px;font-size:14px;font-weight:500;color:#F2EEE3;background:rgba(11,11,13,.5);cursor:pointer;transition:border-color .16s,transform .16s}
+#iskip:hover{border-color:#F2EEE3}#iskip:active{transform:scale(.97)}
+#iskip:focus-visible{outline:2px solid #FF4A1C;outline-offset:3px}
+/* ---------- Pointer (mouse only; created by script after the mark has loaded) ---------- */
+#cur{position:fixed;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;z-index:300;pointer-events:none;opacity:0;will-change:transform}
+#cur.on{opacity:1}
+#cur i{display:block;width:100%;height:100%;background:url(media/mark.svg) center/contain no-repeat;filter:drop-shadow(0 0 .6px rgba(11,11,13,.75)) drop-shadow(0 1px 1.5px rgba(11,11,13,.28));transition:transform .14s cubic-bezier(.23,1,.32,1)}
+#cur.lk i{transform:scale(1.167) rotate(14deg)}
+#cur.dn i{transform:scale(.92)}
+#cur.lk.dn i{transform:scale(1.08) rotate(14deg)}
+html.cur-sys,html.cur-sys *{cursor:none!important}
 </style>
+<script>
+/* Decide before first paint whether the intro plays: once per session, never on a direct project link or with reduced motion. */
+(function(){var ok=true;try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)ok=false}catch(e){}
+if(/^#p-/.test(location.hash))ok=false;
+try{if(sessionStorage.getItem('aa-intro'))ok=false;else sessionStorage.setItem('aa-intro','1')}catch(e){try{if(window.name==='aa-intro')ok=false;else window.name='aa-intro'}catch(_){}}
+if(ok)document.documentElement.classList.add('intro-on')})();
+</script>
 </head>
 <body>
+<div id="intro">
+  <div class="ibg"></div>
+  <div class="irow" aria-hidden="true"><div class="irow2"><span>HR</span><i></i><span>AUTOMATION</span><i></i><span>AI</span></div></div>
+  <img id="imark" src="media/mark.svg" alt="" aria-hidden="true">
+  <div class="itext" aria-hidden="true"><div class="iname"><span>ABDULLAH ALARIFI</span></div><div class="isub">HR · AUTOMATION · AI</div></div>
+  <button id="iskip" type="button">Skip</button>
+</div>
+
 <header class="bar" id="bar">
   <a class="logo" href="#top"><i></i>Abdullah Alarifi</a>
   <nav aria-label="Sections"><a href="#work">Work</a><a href="#approach" class="opt">Approach</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
@@ -454,6 +501,100 @@ function route(){const h=location.hash;if(h.startsWith('#p-')&&byId[h.slice(3)])
 addEventListener('hashchange',route);addEventListener('popstate',route);
 const bar=$('bar'),tone=()=>bar.classList.toggle('sc',scrollY>24);addEventListener('scroll',tone,{passive:true});
 route();tone();
+})();
+</script>
+<script>
+/* Intro and pointer. Self-contained: if anything here throws, the page underneath is already usable
+   and the CSS fail-safe removes the cover on its own. */
+(()=>{
+const H=document.documentElement,I=document.getElementById('intro');
+const mq=q=>{try{return matchMedia(q).matches}catch(e){return false}};
+const fine=mq('(any-pointer:fine)')&&mq('(any-hover:hover)');
+let introBusy=H.classList.contains('intro-on'),markOK=false;
+let mx=0,my=0,active=false,text=false,vis=false,raf=0,cur=null;
+const LINK='a,button,summary,label,[role="button"],[data-open],[data-zoom]';
+const TEXT='input,textarea,select,[contenteditable=""],[contenteditable="true"],p,li,blockquote,dd';
+const paint=()=>{raf=0;if(cur)cur.style.transform='translate3d('+mx+'px,'+my+'px,0)'};
+function mode(t){if(!t||!t.closest)return;const lk=!!t.closest(LINK);text=!lk&&!!t.closest(TEXT);if(cur)cur.classList.toggle('lk',lk)}
+function sync(){
+  const v=fine&&markOK&&active&&!text&&!introBusy;if(v===vis)return;vis=v;
+  if(!cur){cur=document.createElement('div');cur.id='cur';cur.setAttribute('aria-hidden','true');cur.appendChild(document.createElement('i'));document.body.appendChild(cur)}
+  if(v){paint();H.classList.remove('mark-rest')}
+  cur.classList.toggle('on',v);H.classList.toggle('cur-sys',v)}
+/* The small mark rests beside the name until a real mouse takes it over (always on touch). */
+let everShown=false;
+function settle(){if(!markOK||introBusy)return;if(vis)everShown=true;if(!everShown)H.classList.add('mark-rest')}
+const img=new Image();
+img.onload=()=>{markOK=true;sync();settle()};
+img.onerror=()=>{H.classList.add('no-mark')};
+img.src='media/mark.svg';
+if(fine){
+  addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'){if(active){active=false;sync()}return}
+    mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(paint);
+    if(!active){active=true;sync();settle()}},{passive:true});
+  addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;mode(e.target);sync()},{passive:true});
+  addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){active=false;sync()}else if(cur)cur.classList.add('dn')},{passive:true});
+  addEventListener('pointerup',()=>{if(cur)cur.classList.remove('dn')},{passive:true});
+  const off=()=>{if(active){active=false;sync()}};
+  H.addEventListener('mouseleave',off);addEventListener('blur',off);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)off()});
+}
+if(!introBusy||!I||!I.animate){if(I){H.classList.remove('intro-on')}introBusy=false;sync();settle();return}
+
+/* ---- Intro timeline (ms). One animation per element so nothing fights. ---- */
+const T=1760,EO='cubic-bezier(.23,1,.32,1)',EIO='cubic-bezier(.77,0,.175,1)';
+const anims=[];let done=false,flying=0,safe=0;
+const tl=(el,frames)=>{const k=frames.map(f=>Object.assign({offset:Math.min(1,f[0]/T),easing:f[2]||'linear'},f[1]));
+  if(k[0].offset>0)k.unshift(Object.assign({},k[0],{offset:0}));if(k[k.length-1].offset<1)k.push(Object.assign({},k[k.length-1],{offset:1}));
+  anims.push(el.animate(k,{duration:T,fill:'both'}))};
+function kill(){
+  H.classList.remove('intro-on');if(I.parentNode)I.remove();introBusy=false;
+  removeEventListener('keydown',onKey,true);clearTimeout(safe);cancelAnimationFrame(flying);
+  if(active){try{mode(document.elementFromPoint(mx,my))}catch(e){}}
+  sync();settle()}
+function end(fast){if(done)return;done=true;
+  if(!fast){kill();return}
+  try{I.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=kill}catch(e){kill()}
+  setTimeout(kill,260)}
+function onKey(e){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();end(true)}}
+addEventListener('keydown',onKey,true);
+I.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();end(true)});
+safe=setTimeout(()=>end(true),3600);
+
+function run(){
+  if(done)return;
+  const q=s=>I.querySelector(s),w=I.querySelectorAll('.irow2 span'),sg=I.querySelectorAll('.irow2 i'),M=document.getElementById('imark');
+  const word=(el,t)=>tl(el,[[t,{opacity:0,transform:'translateY(6px)'},EO],[t+190,{opacity:1,transform:'none'}],[470,{opacity:1,transform:'none'}],[570,{opacity:0,transform:'none'}]]);
+  word(w[0],0);word(w[1],140);word(w[2],250);
+  tl(sg[0],[[60,{transform:'scaleX(0)'},EIO],[230,{transform:'scaleX(1)'}]]);
+  tl(sg[1],[[190,{transform:'scaleX(0)'},EIO],[350,{transform:'scaleX(1)'}]]);
+  /* the two paths draw together into the centre, where the mark opens */
+  tl(q('.irow2'),[[500,{transform:'scaleX(1)',opacity:1},EIO],[730,{transform:'scaleX(.03)',opacity:1}],[800,{transform:'scaleX(.03)',opacity:0}]]);
+  if(markOK||M.complete)tl(M,[[600,{opacity:0,transform:'rotate(-58deg) scale(.86)',clipPath:'circle(7%)'},EO],[720,{opacity:1}],[960,{opacity:1,transform:'none',clipPath:'circle(75%)'}]]);
+  tl(q('.iname span'),[[720,{transform:'translateY(112%)'},EO],[1130,{transform:'none'}]]);
+  tl(q('.isub'),[[830,{opacity:0,transform:'translateY(6px)'},EO],[1130,{opacity:1,transform:'none'}]]);
+  tl(q('.itext'),[[1180,{opacity:1,transform:'none'},'ease-out'],[1400,{opacity:0,transform:'translateY(-8px)'}]]);
+  tl(q('.ibg'),[[1200,{opacity:1},'ease'],[1700,{opacity:0}]]);
+  tl(document.getElementById('iskip'),[[1200,{opacity:1}],[1400,{opacity:0}]]);
+  /* hand-off: the same mark travels to the real pointer if there is one, otherwise to its place beside the name */
+  setTimeout(()=>{
+    if(done)return;const slot=document.querySelector('.logo i'),S=M.offsetWidth||80,t0=performance.now(),D=560;
+    const toMouse=fine&&markOK&&active;
+    const a=M.getAnimations?M.getAnimations():[];a.forEach(x=>x.cancel());M.style.opacity=markOK?1:0;
+    const io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    const step=now=>{if(done)return;
+      const p=Math.min(1,(now-t0)/D),k=io(p),sx=innerWidth/2,sy=innerHeight/2-56;let tx,ty,ts;
+      if(toMouse){tx=mx;ty=my;ts=24}else{const b=slot.getBoundingClientRect();tx=b.left+b.width/2;ty=b.top+b.height/2;ts=b.width}
+      M.style.transform='translate3d('+(tx-sx)*k+'px,'+(ty-sy)*k+'px,0) scale('+(1+(ts/S-1)*k)+')';
+      if(p<1){flying=requestAnimationFrame(step);return}
+      if(toMouse)everShown=true;else if(markOK)H.classList.add('mark-rest');
+      end(false)};
+    flying=requestAnimationFrame(step)},1180);
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const ready=[wait(450)];try{ready.push(Promise.all([document.fonts.ready,new Promise(r=>{if(img.complete)r();else{img.addEventListener('load',r);img.addEventListener('error',r)}})]))}catch(e){}
+Promise.race(ready).then(run,run);
 })();
 </script>
 </body>
